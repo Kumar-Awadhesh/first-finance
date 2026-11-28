@@ -1,16 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
 const SalaryDetails = () => {
-    const [user, setUser] = useState("");
+    const [salaryData, setSalaryData] = useState(()=> {
+        const salary = sessionStorage.getItem("applicant_salary_data");
+        return salary ? JSON.parse(salary) : {
+            company_name: "", monthly_salary: "", work_experience: "", payment_mode: ""
+        }
+    });
     const navigate = useNavigate();
 
 
+    const salaryDetails = (data, value) => {
+        setSalaryData(prev => ({...prev, [data]: value}))
+    }
+
+
     const salarySubmission = () => {
+        sessionStorage.setItem("applicant_salary_data", JSON.stringify(salaryData));
         navigate('/co-applicant_details')
     }
 
+   
 
     return (
         <>
@@ -20,15 +32,15 @@ const SalaryDetails = () => {
                     <div className="front-container">
                         <div>
                             <h5>Company Name :</h5>
-                            <input type="text" placeholder="Enter organization name" value={user} onChange={(e) => userRegistration("licence_number", e.target.value)} />
+                            <input type="text" placeholder="Enter organization name" value={salaryData.company_name} onChange={(e) => salaryDetails("company_name", e.target.value)} />
                         </div>
                         <div>
                             <h5>Monthly Salary :</h5>
-                            <input type="number" placeholder="Enter loan amount required" value={user} onChange={(e) => userRegistration("date_of_birth", e.target.value)} />
+                            <input type="number" placeholder="Enter loan amount required" value={salaryData.monthly_salary} onChange={(e) => salaryDetails("monthly_salary", e.target.value)} />
                         </div>
                         <div>
                             <h5>Work Experience (In Years) :</h5>
-                            <select className="select-options">
+                            <select className="select-options" value={salaryData.work_experience} onChange={(e)=> salaryDetails("work_experience", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="five">1 Year</option>
                                 <option value="six">2 Years</option>
@@ -40,7 +52,7 @@ const SalaryDetails = () => {
                         </div>
                         <div>
                             <h5>Payment Mode :</h5>
-                            <select className="select-options">
+                            <select className="select-options" value={salaryData.payment_mode} onChange={(e)=> salaryDetails("payment_mode", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="bank">Bank</option>
                                 <option value="cheque">Cheque</option>

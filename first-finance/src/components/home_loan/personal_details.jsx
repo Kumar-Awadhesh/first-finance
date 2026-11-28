@@ -16,9 +16,13 @@ const PersonalDetails = () => {
 
 
     const personalDetailsSubmission = () => {
-        // navigate('/profession')
-        console.log(userData)
+        const first_finance_old_users = JSON.parse(localStorage.getItem("first_finance_users")) || [];
+        const first_finance_new_users = [...first_finance_old_users, userData]
+        localStorage.setItem("first_finance_users", JSON.stringify(first_finance_new_users))
+        navigate('/profession')
+
     }
+
 
 
     return (
