@@ -3,9 +3,12 @@ import {useNavigate} from "react-router-dom"
 
 
 const PersonalDetails = () => {
-    const [userData, setUserData] = useState({
-        full_name: "", date_of_birth: "", mobile_number: "", pan_number: "",
-        aadhaar_number: "", marital_status: "", address: ""
+    const [userData, setUserData] = useState(() => {
+        const userDetails = sessionStorage.getItem("applicant_details");
+        return userDetails ? JSON.parse(userDetails) : {
+            full_name: "", date_of_birth: "", mobile_number: "", pan_number: "",
+            aadhaar_number: "", marital_status: "", address: ""
+        }
     })
     const navigate = useNavigate();
 
@@ -16,9 +19,7 @@ const PersonalDetails = () => {
 
 
     const personalDetailsSubmission = () => {
-        const first_finance_old_users = JSON.parse(localStorage.getItem("first_finance_users")) || [];
-        const first_finance_new_users = [...first_finance_old_users, userData]
-        localStorage.setItem("first_finance_users", JSON.stringify(first_finance_new_users))
+        sessionStorage.setItem("applicant_details", JSON.stringify(userData))
         navigate('/profession')
 
     }
@@ -45,7 +46,7 @@ const PersonalDetails = () => {
                         </div>
                         <div>
                             <h5>Pan Number :</h5>
-                            <input type="text" placeholder="Enter pan number" value={userData.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value)} />
+                            <input type="text" placeholder="Enter pan number" value={userData.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
                         </div>
                         <div>
                             <h5>Aadhaar Number :</h5>
@@ -55,8 +56,8 @@ const PersonalDetails = () => {
                             <h5>Marital Status :</h5>
                             <select className="select-options" value={userData.marital_status} onChange={(e)=> userRegistration("marital_status", e.target.value)}>
                                 <option value="">Select</option>
-                                <option value="single">Single</option>
-                                <option value="married">Married</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
                             </select>
                         </div>
                         <div>

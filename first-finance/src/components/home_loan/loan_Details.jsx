@@ -8,18 +8,27 @@ const LoanDetails = () => {
     const navigate = useNavigate();
 
 
-    const loanData = JSON.parse(localStorage.getItem("Loan"))
+    const loanData = JSON.parse(sessionStorage.getItem("home_loan"))
     useEffect(() => {
-        console.log(loanData)
-        const loanOffered = (Number(loanData[0]?.propertyValue) * 80 / 100)
+        const loanOffered = (Number(loanData?.propertyValue) * 80 / 100)
         const interest = Number(loanOffered * 12 / 100 * 1 / 12)
-        const emi = Number(Math.ceil(loanOffered / 60) )
+        const tenure = (Number(loanData.loanTenure) * 12)
+        const emi = Number(Math.ceil(loanOffered / tenure) )
         setLoanEmi(interest + emi)
         setEliginleLoan(loanOffered)
     },[])
-    console.log(loanEmi)
+    
 
     const loanDetailsSubmission = () => {
+        const loan_details = {
+            homeLoanType: loanData.homeLoanType,
+            propertyValue: loanData.propertyValue,
+            loanRequested: loanData.loanAmount,
+            eligibleLoan: eligibleLoan,
+            loanTenure: loanData.loanTenure,
+            monthlyEmi: loanEmi
+        }
+        sessionStorage.setItem("evaluate_loan", JSON.stringify(loan_details))
         navigate('/personal_details')
     }
 
@@ -35,19 +44,19 @@ const LoanDetails = () => {
                         <div>
                             <h5>Home Loan Type :</h5>
                             <h5>
-                                {loanData[0]?.homeLoanType}
-                                <p>Loan requested for new home purchase</p>
+                                {loanData?.homeLoanType}
+                                <p>Loan requested for {loanData?.homeLoanType}</p>
                             </h5>
                         </div>
                         <div>
                             <h5>Estimated Property Value :</h5>
-                            <h5>{loanData[0]?.propertyValue}
+                            <h5>{loanData?.propertyValue}
                                 <p>Purchased property estimated value</p>
                             </h5>
                         </div>
                         <div>
                             <h5>Loan Requested :</h5>
-                            <h5>{loanData[0]?.loanAmount}
+                            <h5>{loanData?.loanAmount}
                                 <p>Home loan amount requested</p>
                             </h5>
                         </div>
@@ -61,7 +70,7 @@ const LoanDetails = () => {
                         <div>
                             <h5>Loan Tenure :</h5>
                             <h5>
-                                {loanData[0]?.loanTenure} Years
+                                {loanData?.loanTenure} Years
                                 <p>Total loan tenure</p>
                             </h5>
                         </div>

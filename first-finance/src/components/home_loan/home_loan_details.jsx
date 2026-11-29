@@ -3,10 +3,12 @@ import {useNavigate} from "react-router-dom";
 
 
 const HomeLoanDetails = () => {
-    const [homeLoan, setHomeLoan] = useState({
-        homeLoanType: "", propertyValue: "", loanAmount: "", loanTenure: ""
-    });
-    const [homeLoanFormData, setHomeLoanFormData] = useState([]);
+    const [homeLoan, setHomeLoan] = useState(()=> {
+        const home_loan = sessionStorage.getItem("home_loan");
+        return home_loan ? JSON.parse(home_loan) :{
+            homeLoanType: "", propertyValue: "", loanAmount: "", loanTenure: ""
+        }
+    })    
     const navigate = useNavigate();
 
 
@@ -16,13 +18,9 @@ const HomeLoanDetails = () => {
 
 
     const homeLoanSubmission = () => {
-        const oldLoanData = JSON.parse(localStorage.getItem("Loan")) || []
-        
-        const loanData = [...oldLoanData, homeLoan]
-        localStorage.setItem("Loan", JSON.stringify(loanData))
-        
+       sessionStorage.setItem("home_loan", JSON.stringify(homeLoan));
+       navigate("/loan_details")
     }
-
     
 
 
