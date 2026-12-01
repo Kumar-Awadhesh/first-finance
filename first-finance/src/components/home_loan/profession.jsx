@@ -3,18 +3,24 @@ import { useNavigate } from "react-router-dom";
 
 
 const Profession = () => {
-    const [profession, setProfession] = useState(null);
+    const [profession, setProfession] = useState(()=> {
+        const applicant_profession = sessionStorage.getItem("applicant_profession");
+        return applicant_profession ? JSON.parse(applicant_profession) : {applicantProfession: ""}
+    });
     const navigate = useNavigate();
 
 
+    const professionSelection = (data, value) => {
+        setProfession(prev => ({...prev, [data]: value}))
+    }
+
+
     const professionSubmission = () => {
-        const old_profession = JSON.parse(localStorage.getItem("first_finance_profession")) || [];
-        const new_profession = [...old_profession, profession];
-        localStorage.setItem("first_finance_profession", JSON.stringify(new_profession));
-        if(profession === "Salaried"){
+        sessionStorage.setItem("applicant_profession", JSON.stringify(profession));
+        if(profession.applicantProfession === "Salaried"){
             navigate("/salary_details")
         }
-        else if(profession === "Self Employed / Business"){
+        else if(profession.applicantProfession === "Self Employed / Business"){
             navigate("/business_details")
         }
     }
@@ -28,7 +34,7 @@ const Profession = () => {
                     <div className="front-container">
                         <div>
                             <h5>Profession :</h5>
-                            <select className="select-options" onChange={(e)=> setProfession(e.target.value)}>
+                            <select className="select-options" value={profession.applicantProfession} onChange={(e)=> professionSelection("applicantProfession", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Salaried">Salaried</option>
                                 <option value="Self Employed / Business">Self Employed / Business</option>

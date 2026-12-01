@@ -3,11 +3,21 @@ import { useNavigate } from "react-router-dom";
 
 
 const BusinessDetails = () => {
-    const [user, setUser] = useState("");
+    const [applicantBusiness, setApplicantBusiness] = useState(()=> {
+        const business = sessionStorage.getItem("applicant_business");
+        return business ? JSON.parse(business) : {
+            firm_name: "", firm_age: "", annual_income: ""        }
+    });
     const navigate = useNavigate();
 
 
+    const businessSubmission = (data, value) => {
+        setApplicantBusiness(prev=> ({...prev, [data]: value}))
+    }
+
+
     const businessDetailsSubmission = () => {
+        sessionStorage.setItem("applicant_business", JSON.stringify(applicantBusiness))
         navigate('/co-applicant_details')
     }
 
@@ -20,11 +30,11 @@ const BusinessDetails = () => {
                     <div className="front-container">
                         <div>
                             <h5>Firm Name :</h5>
-                            <input type="text" placeholder="Enter business name" value={user} onChange={(e) => userRegistration("licence_number", e.target.value)} />
+                            <input type="text" placeholder="Enter business name" value={applicantBusiness.firm_name} onChange={(e) => businessSubmission("firm_name", e.target.value)} />
                         </div>
                         <div>
                             <h5>Business Age (In Years) :</h5>
-                            <select className="select-options">
+                            <select className="select-options" value={applicantBusiness.firm_age} onChange={(e)=> businessSubmission("firm_age", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="one">1 Year</option>
                                 <option value="two">2 Years</option>
@@ -36,7 +46,7 @@ const BusinessDetails = () => {
                         </div>
                         <div>
                             <h5>Gross Annual Income :</h5>
-                            <input type="number" placeholder="Enter gross annual income" value={user} onChange={(e) => userRegistration("date_of_birth", e.target.value)} />
+                            <input type="number" placeholder="Enter gross annual income" value={applicantBusiness.annual_income} onChange={(e) => businessSubmission("annual_income", e.target.value)} />
                         </div>
                     </div>
 
