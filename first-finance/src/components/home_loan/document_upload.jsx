@@ -3,25 +3,51 @@ import { useNavigate } from "react-router-dom";
 
 
 const DocumentUpload = () => {
-    const [document, setDocument] = useState(()=> {
+    const [document, setDocument] = useState(() => {
         const uploaded_document = sessionStorage.getItem("uploaded_document");
         return uploaded_document ? JSON.parse(uploaded_document) : {
             identity_proof: "", salary_proof: "", business_proof: "", property_document: "",
-            consent: "" 
+            consent: ""
         }
     })
     const navigate = useNavigate();
 
 
     const documentSubmission = (data, value) => {
-        setDocument(prev=> ({...prev, [data]: value}))
+        if (value instanceof File) {
+            if (value.size > 0.5 * 1024 * 1024) {
+                alert("File size is too big!")
+                return;
+            }
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            setDocument(prev => ({
+                ...prev, [data]: {
+                    name: value.name,
+                    type: value.type,
+                    fileUrl: reader.result
+                }
+            }))
+        }
+        reader.readAsDataURL(value);
+
+        if (value === undefined) return;
+        setDocument(prev => ({ ...prev, [data]: value }))
     }
 
 
     const documentUpload = () => {
+        if(document.business_proof === "" || document.identity_proof === "" || document.property_document
+            || document.salary_proof === ""
+        ){
+            alert("All supporting document must be uploaded!")
+            return;
+        }
+        
         sessionStorage.setItem("document_upload", JSON.stringify(document));
-        // navigate("#")
-        alert("submitted")
+        console.log(document)
     }
 
 
@@ -34,35 +60,33 @@ const DocumentUpload = () => {
                     <div className="front-container">
                         <div>
                             <h5>Identity & Address Proof :</h5>
-                            <p><input type="file" placeholder="" accept="image/*" onChange={(e) => documentSubmission("identity_proof", e.target.files[0])} />
+                            <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("identity_proof", e.target.files[0])} />
                                 <p>Aadhaar Card and Pan card</p>
-                            </p>
+                            </b>
                         </div>
                         <div>
                             <h5>Income Proof (Salaried) :</h5>
-                            <p><input type="file" placeholder="" accept="image/*" onChange={(e) => documentSubmission("salary_proof", e.target.files[0])} />
+                            <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("salary_proof", e.target.files[0])} />
                                 <p>Last 3 month'salary slip / Last 6 months bank statement</p>
-                            </p>
+                            </b>
                         </div>
                         <div>
                             <h5>Income Proof (Business) :</h5>
-                            <p><input type="file" placeholder="" accept="image/*" onChange={(e) => documentSubmission("business_proof", e.target.files[0])} />
+                            <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("business_proof", e.target.files[0])} />
                                 <p>Last 2 years ITR with computation / Last 6–12 months' business bank statement, GST registration/business proof.</p>
-                            </p>
+                            </b>
                         </div>
                         <div>
                             <h5>Property Document :</h5>
-                            <p><input type="file" placeholder="" accept="image/*" onChange={(e) => documentSubmission("property_document", e.target.files[0])} />
+                            <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("property_document", e.target.files[0])} />
                                 <p>Agreement / Property Ownership document</p>
-                            </p>
+                            </b>
                         </div>
-                        <div>
-                            <h5>Consent :</h5>
-                            <p><input type="checkbox" placeholder="" value={document.consent} onChange={(e) => documentSubmission("consent", e.target.value)} />
-                                <p>Consent to provide aadhaar details and credit bureau information</p>    
-                            </p>
-                        </div>
-                        
+                    </div>
+                    <div className="consent-container">
+                        <b><input type="checkbox" placeholder="" value={document.consent} onChange={(e) => documentSubmission("consent", e.target.value)} />
+                            <p>I consent to provide aadhaar details and credit bureau information to first finance.</p>
+                        </b>
                     </div>
 
                     <div className="submit-btn-container"><button onClick={documentUpload}>Save & Preview</button></div>
