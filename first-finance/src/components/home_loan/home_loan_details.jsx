@@ -1,27 +1,30 @@
-import { useState } from "react";
-import {useNavigate} from "react-router-dom";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { LoanContext } from "../../context/loan_context";
 
 
 const HomeLoanDetails = () => {
-    const [homeLoan, setHomeLoan] = useState(()=> {
+    const [homeLoan, setHomeLoan] = useState(() => {
         const home_loan = sessionStorage.getItem("home_loan");
-        return home_loan ? JSON.parse(home_loan) :{
+        return home_loan ? JSON.parse(home_loan) : {
             homeLoanType: "", propertyValue: "", loanAmount: "", loanTenure: ""
         }
-    })    
+    })
+    const {loanDetails, setLoanDetails} = useContext(LoanContext)
     const navigate = useNavigate();
 
 
     const homeLoanData = (data, value) => {
-        setHomeLoan(prev => ({...prev, [data]: value}))
+        setHomeLoan(prev => ({ ...prev, [data]: value }))
     }
 
 
     const homeLoanSubmission = () => {
-       sessionStorage.setItem("home_loan", JSON.stringify(homeLoan));
-       navigate("/loan_details")
+        sessionStorage.setItem("home_loan", JSON.stringify(homeLoan));
+        setLoanDetails(prev => ({ ...prev, homeLoan }))
+        navigate("/loan_details")
     }
-    
+    console.log(loanDetails)
 
 
     return (
@@ -32,7 +35,7 @@ const HomeLoanDetails = () => {
                     <div className="front-container">
                         <div>
                             <h5>Home Loan Type :</h5>
-                            <select className="select-options" value={homeLoan.homeLoanType} onChange={(e)=> homeLoanData("homeLoanType", e.target.value)}>
+                            <select className="select-options" value={homeLoan.homeLoanType} onChange={(e) => homeLoanData("homeLoanType", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="New Home Purchase">New Home Purchase</option>
                                 <option value="Construction of Home">Home Construction</option>
@@ -41,15 +44,15 @@ const HomeLoanDetails = () => {
                         </div>
                         <div>
                             <h5>Estimated Property Value :</h5>
-                            <input type="number" placeholder="Enter property value" value={homeLoan.propertyValue} onChange={(e)=> homeLoanData("propertyValue", e.target.value)} />
+                            <input type="number" placeholder="Enter property value" value={homeLoan.propertyValue} onChange={(e) => homeLoanData("propertyValue", e.target.value)} />
                         </div>
                         <div>
                             <h5>Loan Amount :</h5>
-                            <input type="number" placeholder="Enter loan amount required" value={homeLoan.loanAmount} onChange={(e)=> homeLoanData("loanAmount", e.target.value)} />
+                            <input type="number" placeholder="Enter loan amount required" value={homeLoan.loanAmount} onChange={(e) => homeLoanData("loanAmount", e.target.value)} />
                         </div>
                         <div>
                             <h5>Loan Tenure :</h5>
-                            <select className="select-options" value={homeLoan.loanTenure} onChange={(e)=> homeLoanData("loanTenure", e.target.value)}>
+                            <select className="select-options" value={homeLoan.loanTenure} onChange={(e) => homeLoanData("loanTenure", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="5">5 Years</option>
                                 <option value="6">6 Years</option>

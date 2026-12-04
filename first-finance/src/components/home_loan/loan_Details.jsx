@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom"
+import { LoanContext } from "../../context/loan_context";
 
 
 const LoanDetails = () => {
     const [eligibleLoan, setEliginleLoan] = useState(null);
     const [loanEmi, setLoanEmi] = useState(null)
     const navigate = useNavigate();
+
+    const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const loanData = JSON.parse(sessionStorage.getItem("home_loan"))
@@ -29,9 +32,10 @@ const LoanDetails = () => {
             monthlyEmi: loanEmi
         }
         sessionStorage.setItem("evaluate_loan", JSON.stringify(loan_details))
+        setLoanDetails(prev=> ({...prev, loan_details}))
         navigate('/personal_details')
     }
-
+    console.log(loanDetails)
     
 
 

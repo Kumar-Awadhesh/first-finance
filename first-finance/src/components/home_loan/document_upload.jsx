@@ -7,7 +7,6 @@ const DocumentUpload = () => {
         const uploaded_document = sessionStorage.getItem("uploaded_document");
         return uploaded_document ? JSON.parse(uploaded_document) : {
             identity_proof: "", salary_proof: "", business_proof: "", property_document: "",
-            consent: ""
         }
     })
     const navigate = useNavigate();
@@ -19,35 +18,42 @@ const DocumentUpload = () => {
                 alert("File size is too big!")
                 return;
             }
-        }
 
-        const reader = new FileReader();
-        reader.onload = () => {
-            setDocument(prev => ({
-                ...prev, [data]: {
-                    name: value.name,
-                    type: value.type,
-                    fileUrl: reader.result
-                }
-            }))
+            const reader = new FileReader();
+            reader.onload = () => {
+                setDocument(prev => ({
+                    ...prev, [data]: {
+                        name: value.name,
+                        type: value.type,
+                        fileUrl: reader.result
+                    }
+                }))
+            }
+            reader.readAsDataURL(value);
+            return;
         }
-        reader.readAsDataURL(value);
-
-        if (value === undefined) return;
-        setDocument(prev => ({ ...prev, [data]: value }))
     }
 
 
     const documentUpload = () => {
-        if(document.business_proof === "" || document.identity_proof === "" || document.property_document
+        if (document.business_proof === "" || document.identity_proof === "" || document.property_document === ""
             || document.salary_proof === ""
-        ){
+        ) {
             alert("All supporting document must be uploaded!")
             return;
         }
-        
-        sessionStorage.setItem("document_upload", JSON.stringify(document));
-        console.log(document)
+
+        try {
+            sessionStorage.setItem("uploaded_document", JSON.stringify(document));
+            console.log(document)
+        } catch (error) {
+            console.log("Document Submission error", error)
+        }
+    }
+
+
+    const checkBoxSubmission = () => {
+
     }
 
 
@@ -84,7 +90,7 @@ const DocumentUpload = () => {
                         </div>
                     </div>
                     <div className="consent-container">
-                        <b><input type="checkbox" placeholder="" value={document.consent} onChange={(e) => documentSubmission("consent", e.target.value)} />
+                        <b><input type="checkbox" placeholder="" value={document.consent} onChange={checkBoxSubmission} />
                             <p>I consent to provide aadhaar details and credit bureau information to first finance.</p>
                         </b>
                     </div>
