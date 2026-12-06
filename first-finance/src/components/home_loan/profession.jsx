@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { LoanContext } from "../../context/loan_context";
 
 
 const Profession = () => {
@@ -8,6 +9,7 @@ const Profession = () => {
         return applicant_profession ? JSON.parse(applicant_profession) : {applicantProfession: ""}
     });
     const navigate = useNavigate();
+    const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const professionSelection = (data, value) => {
@@ -17,6 +19,7 @@ const Profession = () => {
 
     const professionSubmission = () => {
         sessionStorage.setItem("applicant_profession", JSON.stringify(profession));
+        setLoanDetails(prev=> ({...prev, profession}));
         if(profession.applicantProfession === "Salaried"){
             navigate("/salary_details")
         }
@@ -24,6 +27,7 @@ const Profession = () => {
             navigate("/business_details")
         }
     }
+    console.log(loanDetails)
 
 
     return (

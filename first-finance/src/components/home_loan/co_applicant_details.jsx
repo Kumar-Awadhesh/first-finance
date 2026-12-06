@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { LoanContext } from "../../context/loan_context";
 
 
 const CoApplicantDetails = () => {
@@ -11,6 +12,7 @@ const [coApplicant, setCoApplicant] = useState(()=> {
     }
 });
 const navigate = useNavigate();
+const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const coApplicantSubmission = (data, value) => {
@@ -20,8 +22,10 @@ const navigate = useNavigate();
 
     const coApplicantDetailsSubmission = () => {
         sessionStorage.setItem("co_applicant", JSON.stringify(coApplicant))
+        setLoanDetails(prev=> ({...prev, coApplicant}));
         navigate('/document_upload')
     }
+    console.log(loanDetails)
 
 
     return (

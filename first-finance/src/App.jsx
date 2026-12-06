@@ -10,6 +10,7 @@ import BusinessDetails from './components/home_loan/business_details'
 import CoApplicantDetails from './components/home_loan/co_applicant_details'
 import DocumentUpload from './components/home_loan/document_upload'
 import LoanDetails from './components/home_loan/loan_Details'
+import LoanPreview from './components/loan_data/loan_preview'
 import './App.css'
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         <Route path='/business_details' element={<BusinessDetails/>} />
         <Route path='/co-applicant_details' element={<CoApplicantDetails/>} />
         <Route path='/document_upload' element={<DocumentUpload/>} />
+        <Route path='/loan_preview' element={<LoanPreview/>}/>
       </Routes>
     </>
   )

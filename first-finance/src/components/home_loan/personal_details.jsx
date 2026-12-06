@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import {useNavigate} from "react-router-dom"
+import { LoanContext } from "../../context/loan_context";
 
 
 const PersonalDetails = () => {
@@ -11,6 +12,7 @@ const PersonalDetails = () => {
         }
     })
     const navigate = useNavigate();
+    const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const userRegistration = (data, value) => {
@@ -20,10 +22,11 @@ const PersonalDetails = () => {
 
     const personalDetailsSubmission = () => {
         sessionStorage.setItem("applicant_details", JSON.stringify(userData))
+        setLoanDetails(prev=> ({...prev, userData}))
         navigate('/profession')
 
     }
-
+    console.log(loanDetails);
 
 
     return (

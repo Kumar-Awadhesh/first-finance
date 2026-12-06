@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { LoanContext } from "../../context/loan_context";
 
 
 const DocumentUpload = () => {
@@ -10,6 +11,7 @@ const DocumentUpload = () => {
         }
     })
     const navigate = useNavigate();
+    const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const documentSubmission = (data, value) => {
@@ -45,7 +47,8 @@ const DocumentUpload = () => {
 
         try {
             sessionStorage.setItem("uploaded_document", JSON.stringify(document));
-            console.log(document)
+            setLoanDetails(prev=> ({...prev, document}))
+            navigate("/loan_preview")
         } catch (error) {
             console.log("Document Submission error", error)
         }
