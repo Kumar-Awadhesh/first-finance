@@ -4,7 +4,7 @@ import { LoanContext } from "../../context/loan_context";
 
 
 const PersonalDetails = () => {
-    const [userData, setUserData] = useState(() => {
+    const [personalDetails, setPersonalDetails] = useState(() => {
         const userDetails = sessionStorage.getItem("applicant_details");
         return userDetails ? JSON.parse(userDetails) : {
             full_name: "", date_of_birth: "", mobile_number: "", pan_number: "",
@@ -16,13 +16,13 @@ const PersonalDetails = () => {
 
 
     const userRegistration = (data, value) => {
-        setUserData(prev => ({...prev, [data]: value}))
+        setPersonalDetails(prev => ({...prev, [data]: value}))
     }
 
 
     const personalDetailsSubmission = () => {
-        sessionStorage.setItem("applicant_details", JSON.stringify(userData))
-        setLoanDetails(prev=> ({...prev, userData}))
+        sessionStorage.setItem("applicant_details", JSON.stringify(personalDetails))
+        setLoanDetails(prev=> ({...prev, personalDetails}))
         navigate('/profession')
 
     }
@@ -37,27 +37,27 @@ const PersonalDetails = () => {
                     <div className="front-container">
                         <div>
                             <h5>Full Name :</h5>
-                            <input type="text" placeholder="Enter full name" value={userData.full_name} onChange={(e) => userRegistration("full_name", e.target.value)} />
+                            <input type="text" placeholder="Enter full name" value={personalDetails.full_name} onChange={(e) => userRegistration("full_name", e.target.value)} />
                         </div>
                         <div>
                             <h5>Date of Birth :</h5>
-                            <input type="date" placeholder="Select your date of birth" value={userData.date_of_birth} onChange={(e) => userRegistration("date_of_birth", e.target.value)} />
+                            <input type="date" placeholder="Select your date of birth" value={personalDetails.date_of_birth} onChange={(e) => userRegistration("date_of_birth", e.target.value)} />
                         </div>
                         <div>
                             <h5>Mobile Number :</h5>
-                            <input type="text" placeholder="Enter mobile number" value={userData.mobile_number} onChange={(e) => userRegistration("mobile_number", e.target.value)} />
+                            <input type="text" placeholder="Enter mobile number" value={personalDetails.mobile_number} onChange={(e) => userRegistration("mobile_number", e.target.value)} />
                         </div>
                         <div>
                             <h5>Pan Number :</h5>
-                            <input type="text" placeholder="Enter pan number" value={userData.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
+                            <input type="text" placeholder="Enter pan number" value={personalDetails.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
                         </div>
                         <div>
                             <h5>Aadhaar Number :</h5>
-                            <input type="text" placeholder="Enter aadhaar number" value={userData.aadhaar_number} onChange={(e) => userRegistration("aadhaar_number", e.target.value)} />
+                            <input type="text" placeholder="Enter aadhaar number" value={personalDetails.aadhaar_number} onChange={(e) => userRegistration("aadhaar_number", e.target.value)} />
                         </div>
                         <div>
                             <h5>Marital Status :</h5>
-                            <select className="select-options" value={userData.marital_status} onChange={(e)=> userRegistration("marital_status", e.target.value)}>
+                            <select className="select-options" value={personalDetails.marital_status} onChange={(e)=> userRegistration("marital_status", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Single">Single</option>
                                 <option value="Married">Married</option>
@@ -65,7 +65,7 @@ const PersonalDetails = () => {
                         </div>
                         <div>
                             <h5>Address :</h5>
-                            <textarea placeholder="Enter your address" value={userData.address} onChange={(e) => userRegistration("address", e.target.value)}></textarea>
+                            <textarea placeholder="Enter your address" value={personalDetails.address} onChange={(e) => userRegistration("address", e.target.value)}></textarea>
                         </div>
                     </div>
                     
