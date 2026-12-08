@@ -44,7 +44,7 @@ const LoanPreview = () => {
                                 {loanDetails?.homeLoan?.propertyValue}
                             </h5>
                         </div>
-                        <h4 className="form-header">Loan Details and Eligibilities with Monthly EMI</h4>
+                        <h4 className="form-header">Loan Eligibilities and Monthly EMI</h4>
                         <div>
                             <h5>Loan Requested :</h5>
                             <h5>
@@ -66,6 +66,112 @@ const LoanPreview = () => {
                             </h5>
                         </div>
                         <h4 className="form-header">Applicant Personal Details</h4>
+                        <div>
+                            <h5>Full Name :</h5>
+                            <h5>{loanDetails?.personalDetails?.full_name}</h5>
+                        </div>
+                        <div>
+                            <h5>Date of Birth :</h5>
+                            <h5>{loanDetails?.personalDetails?.date_of_birth}</h5>
+                        </div>
+                        <div>
+                            <h5>Marital Status :</h5>
+                            <h5>{loanDetails?.personalDetails?.marital_status}</h5>
+                        </div>
+                        <div>
+                            <h5>Pan Number :</h5>
+                            <h5>{loanDetails?.personalDetails?.pan_number}</h5>
+                        </div>
+                        <div>
+                            <h5>Aadhaar Number :</h5>
+                            <h5>{loanDetails?.personalDetails?.aadhaar_number}</h5>
+                        </div>
+                        <div>
+                            <h5>Mobile Number :</h5>
+                            <h5>{loanDetails?.personalDetails?.mobile_number}</h5>
+                        </div>
+                        <div>
+                            <h5>Address :</h5>
+                            <h5>{loanDetails?.personalDetails?.address}</h5>
+                        </div>
+                        <h4 className="form-header">Applicant Profession Details</h4>
+                        <div>
+                            <h5>Applicant Profession :</h5>
+                            <h5>{
+                                loanDetails?.profession?.applicantProfession ? (
+                                    loanDetails?.profession?.applicantProfession
+                                ):(
+                                    loanDetails?.profession?.salaryData
+                                )
+                            }</h5>
+                        </div>
+                        <h4 className="form-header">Applicant Salary / Business Details</h4>
+                        {
+                            loanDetails?.applicantBusiness ? (
+                                <div>
+                                    <div>
+                                        <h5>Company Name :</h5>
+                                        <h5>{loanDetails?.applicantBusiness?.firm_name}</h5>
+                                    </div>
+                                    <div>
+                                        <h5>Annual Income</h5>
+                                        <h5>{loanDetails?.applicantBusiness?.annual_income}</h5>
+                                    </div>
+                                    <div>
+                                        <h5>Company / Firm Age :</h5>
+                                        <h5>{loanDetails?.applicantBusiness?.firm_age}</h5>
+                                    </div>
+                                </div>
+                            ):(
+                                <div>
+                                    <div>
+                                        <h5>Employer Name :</h5>
+                                        <h5>{loanDetails?.salaryData?.company_name}</h5>
+                                    </div>
+                                    <div>
+                                        <h5>Monthly Salary :</h5>
+                                        <h5>{loanDetails?.salaryData?.monthly_salary}</h5>
+                                    </div>
+                                    <div>
+                                        <h5>Payment Mode :</h5>
+                                        <h5>{loanDetails?.salaryData?.payment_mode}</h5>
+                                    </div>
+                                    <div>
+                                        <h5>Work Experience :</h5>
+                                        <h5>{loanDetails?.salaryData?.work_experience}</h5>
+                                    </div>
+                                </div>
+                            )
+                        }
+                        <h4 className="form-header">Co-Applicant Details</h4>
+                            <div>
+                                <h5>Co-Applicant Name :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_name}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Date of Birth :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_dob}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Relation with Applicant :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_relation}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Aadhaar Number :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_aadhaar}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Pan Number :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_pan}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Mobile Number :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_phone}</h5>
+                            </div>
+                            <div>
+                                <h5>Co-Applicant Address :</h5>
+                                <h5>{loanDetails?.coApplicant?.co_applicant_address}</h5>
+                            </div>
                     </div>
 
                     <div className="submit-btn-container"><button onClick={loanPreviewSubmission} >Submit</button></div>

@@ -38,11 +38,11 @@ const {loanDetails, setLoanDetails} = useContext(LoanContext);
                             <h5>Relationship with Applicant :</h5>
                             <select className="select-options" value={coApplicant.co_applicant_relation} onChange={(e)=> coApplicantSubmission("co_applicant_relation", e.target.value)}>
                                 <option value="">Select</option>
-                                <option value="spouse">Spouse</option>
-                                <option value="mother">Mother</option>
-                                <option value="father">Father</option>
-                                <option value="sibling">Sibling</option>
-                                <option value="friend">Friend</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Father">Father</option>
+                                <option value="Sibling">Sibling</option>
+                                <option value="Friend">Friend</option>
                             </select>
                         </div>
                         <div>
