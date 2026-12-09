@@ -20,7 +20,10 @@ const LoanPreview = () => {
         <>
             <main className="loan-container">
                 <div className="form-container">
-                    <h3 className="form-header">Loan Details and Loan Tenure Details</h3>
+                    <h3 className="form-header">Loan Details and Loan Preview</h3>
+                    <p className="alert-msg">* Verify Loan Details and applicant and Co-Applicant Details <br />
+                    * If You need to make any changes to the application form, click edit button and make any neccesary changes.
+                    </p>
                     <div className="front-container">
                         <div>
                             <h5>Home Loan Type :</h5>
@@ -174,7 +177,10 @@ const LoanPreview = () => {
                             </div>
                     </div>
 
-                    <div className="submit-btn-container"><button onClick={loanPreviewSubmission} >Submit</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/home_loan_details")}>Edit</button>
+                        <button onClick={loanPreviewSubmission} >Submit</button>
+                    </div>
                 </div>
             </main>
         </>

@@ -20,6 +20,9 @@ const SalaryDetails = () => {
 
 
     const salarySubmission = () => {
+        if (salaryData.company_name === "" || salaryData.monthly_salary === "" || salaryData.work_experience === "" || salaryData.payment_mode === ""){
+            alert("All fields are mandatory to fill!")
+        }
         sessionStorage.setItem("applicant_salary_data", JSON.stringify(salaryData));
         setLoanDetails(prev=> ({...prev, salaryData}))
         navigate('/co-applicant_details')
@@ -32,6 +35,7 @@ const SalaryDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Salary and Organization Details </h3>
+                    <p className="alert-msg">* Fill your employer details and your work details carefully according to your work.</p>
                     <div className="front-container">
                         <div>
                             <h5>Company Name :</h5>
@@ -64,7 +68,10 @@ const SalaryDetails = () => {
                         </div>
                     </div>
 
-                    <div className="submit-btn-container"><button onClick={salarySubmission} >Save & Next</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/profession")}>Back</button>
+                        <button onClick={salarySubmission} >Save & Next</button>
+                    </div>
                 </div>
             </main>
         </>

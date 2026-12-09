@@ -10,6 +10,7 @@ const DocumentUpload = () => {
             identity_proof: "", salary_proof: "", business_proof: "", property_document: "",
         }
     })
+    const [checkBox, setCheckBox] = useState(false);
     const navigate = useNavigate();
     const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
@@ -55,17 +56,15 @@ const DocumentUpload = () => {
     }
 
 
-    const checkBoxSubmission = () => {
-
-    }
-
-
 
     return (
         <>
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Document Upload</h3>
+                    <p className="alert-msg">* Upload all mandatory documents in pdf/jpg file format. <br />
+                        File size should not exceed 500kb!
+                    </p>
                     <div className="front-container">
                         <div>
                             <h5>Identity & Address Proof :</h5>
@@ -93,12 +92,15 @@ const DocumentUpload = () => {
                         </div>
                     </div>
                     <div className="consent-container">
-                        <b><input type="checkbox" placeholder="" value={document.consent} onChange={checkBoxSubmission} />
+                        <b><input type="checkbox" checked={checkBox} onChange={(e)=> setCheckBox(e.target.checked)} />
                             <p>I consent to provide aadhaar details and credit bureau information to first finance.</p>
                         </b>
                     </div>
 
-                    <div className="submit-btn-container"><button onClick={documentUpload}>Save & Preview</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/co-applicant_details")}>Back</button>
+                        <button onClick={documentUpload} disabled={!checkBox}>Save & Preview</button>
+                    </div>
                 </div>
             </main>
         </>

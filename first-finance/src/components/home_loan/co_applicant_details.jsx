@@ -21,6 +21,13 @@ const {loanDetails, setLoanDetails} = useContext(LoanContext);
 
 
     const coApplicantDetailsSubmission = () => {
+        if (coApplicant.co_applicant_relation === "" || coApplicant.co_applicant_name === "" || coApplicant.co_applicant_dob === "" ||
+            coApplicant.co_applicant_phone === "" || coApplicant.co_applicant_aadhaar === "" || coApplicant.co_applicant_pan === "" ||
+            coApplicant.co_applicant_address === ""
+        ){
+            alert("All fields are mandatory to fill!");
+            return;
+        }
         sessionStorage.setItem("co_applicant", JSON.stringify(coApplicant))
         setLoanDetails(prev=> ({...prev, coApplicant}));
         navigate('/document_upload')
@@ -33,6 +40,7 @@ const {loanDetails, setLoanDetails} = useContext(LoanContext);
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Co-Applicant Details</h3>
+                    <p className="alert-msg">* Fill co-applicant details carefully according to their government ID.</p>
                     <div className="front-container">
                         <div>
                             <h5>Relationship with Applicant :</h5>
@@ -62,12 +70,33 @@ const {loanDetails, setLoanDetails} = useContext(LoanContext);
                             <input type="text" placeholder="Enter pan number" value={coApplicant.co_applicant_pan} onChange={(e) => coApplicantSubmission("co_applicant_pan", e.target.value.toUpperCase())} />
                         </div>
                         <div>
+                            <h5>Aadhaar Number :</h5>
+                            <input 
+                            type="tel"        
+                            inputMode="numeric"
+                            minLength={12}
+                            maxLength={12}
+                            pattern="[0-12]{12}"
+                            required
+                            placeholder="Enter aadhaar number" 
+                            value={coApplicant.co_applicant_aadhaar} onChange={(e) => coApplicantSubmission("co_applicant_aadhaar", e.target.value.replace(/\D/g, "").slice(0, 12))} />                        
+                        </div>
+                        <div>
                             <h5>Address :</h5>
                             <textarea name="" id="" placeholder="Enter your address" value={coApplicant.co_applicant_address} onChange={(e) => coApplicantSubmission("co_applicant_address", e.target.value)}></textarea>
                         </div>
                     </div>
                     
-                    <div className="submit-btn-container"><button onClick={coApplicantDetailsSubmission} >Save & Next</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> {
+                            loanDetails?.applicantBusiness ? (
+                                navigate("/business_details")
+                            ) : (
+                                navigate("/salary_details")
+                            )
+                        }}>Back</button>
+                        <button onClick={coApplicantDetailsSubmission} >Save & Next</button>
+                    </div>
                 </div>
             </main>
         </>

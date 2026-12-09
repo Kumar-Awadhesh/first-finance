@@ -18,6 +18,9 @@ const Profession = () => {
 
 
     const professionSubmission = () => {
+        if (profession.applicantProfession === ""){
+            alert("Profession cannot be blank!")
+        }
         sessionStorage.setItem("applicant_profession", JSON.stringify(profession));
         setLoanDetails(prev=> ({...prev, profession}));
         if(profession.applicantProfession === "Salaried"){
@@ -35,6 +38,7 @@ const Profession = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Professional Details</h3>
+                    <p className="alert-msg">* Select your profession carefully.</p>
                     <div className="front-container">
                         <div>
                             <h5>Profession :</h5>
@@ -46,7 +50,10 @@ const Profession = () => {
                         </div>
                     </div>
 
-                    <div className="submit-btn-container"><button onClick={professionSubmission} >Save & Next</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/personal_details")}>Back</button>
+                        <button onClick={professionSubmission} >Save & Next</button>
+                    </div>
                 </div>
             </main>
         </>

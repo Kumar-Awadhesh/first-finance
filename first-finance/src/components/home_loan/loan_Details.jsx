@@ -44,6 +44,7 @@ const LoanDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Loan Details and Loan Tenure Details</h3>
+                    <p className="alert-msg">* Confirm your home loan type, property value, loan tenure, eligible amount and monthly EMI</p>
                     <div className="front-container">
                         <div>
                             <h5>Home Loan Type :</h5>
@@ -87,7 +88,10 @@ const LoanDetails = () => {
                         </div>
                     </div>
 
-                    <div className="submit-btn-container"><button onClick={loanDetailsSubmission} >Save & Next</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/home_loan_details")}>Change</button>
+                        <button onClick={loanDetailsSubmission} >Save & Next</button>
+                    </div>
                 </div>
             </main>
         </>

@@ -20,11 +20,16 @@ const HomeLoanDetails = () => {
 
 
     const homeLoanSubmission = () => {
+        if (homeLoan.homeLoanType === "" || homeLoan.propertyValue === "" || homeLoan.loanAmount === "" || homeLoan.loanTenure === ""){
+            alert("All fields are mandatory to fill!");
+            return;
+        }
         sessionStorage.setItem("home_loan", JSON.stringify(homeLoan));
         setLoanDetails(prev => ({ ...prev, homeLoan }))
         navigate("/loan_details")
     }
     console.log(loanDetails)
+    
 
 
     return (
@@ -32,6 +37,7 @@ const HomeLoanDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Home Loan and Home Loan Type</h3>
+                    <p className="alert-msg">* Fill your Home Loan form carefully and verify before submission.</p>
                     <div className="front-container">
                         <div>
                             <h5>Home Loan Type :</h5>

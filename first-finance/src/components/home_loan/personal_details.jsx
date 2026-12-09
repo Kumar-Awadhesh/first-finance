@@ -21,6 +21,13 @@ const PersonalDetails = () => {
 
 
     const personalDetailsSubmission = () => {
+        if (personalDetails.full_name === "" || personalDetails.date_of_birth === "" || personalDetails.mobile_number === "" ||
+            personalDetails.pan_number === "" || personalDetails. aadhaar_number === "" || personalDetails.marital_status === "" ||
+            personalDetails.address === ""
+        ){
+            alert("All fields are mandatory to fill!");
+            return;
+        }
         sessionStorage.setItem("applicant_details", JSON.stringify(personalDetails))
         setLoanDetails(prev=> ({...prev, personalDetails}))
         navigate('/profession')
@@ -34,6 +41,9 @@ const PersonalDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Personal Details</h3>
+                    <p className="alert-msg">* Fill your personal details carefully, according to your government ID. <br />
+                        Any mistake to your details will lead to cancellation of your loan application.
+                    </p>
                     <div className="front-container">
                         <div>
                             <h5>Full Name :</h5>
@@ -69,7 +79,10 @@ const PersonalDetails = () => {
                         </div>
                     </div>
                     
-                    <div className="submit-btn-container"><button onClick={personalDetailsSubmission} >Save & Next</button></div>
+                    <div className="submit-btn-container">
+                        <button onClick={()=> navigate("/loan_details")}>Back</button>
+                        <button onClick={personalDetailsSubmission} >Save & Next</button>
+                    </div>
                 </div>
             </main>
         </>
