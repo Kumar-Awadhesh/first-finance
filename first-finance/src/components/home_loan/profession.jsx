@@ -9,7 +9,9 @@ const Profession = () => {
         return applicant_profession ? JSON.parse(applicant_profession) : {applicantProfession: ""}
     });
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails} = useContext(LoanContext);
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
+            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
 
     const professionSelection = (data, value) => {

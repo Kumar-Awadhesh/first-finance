@@ -12,7 +12,9 @@ const PersonalDetails = () => {
         }
     })
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails} = useContext(LoanContext);
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
+            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
 
     const userRegistration = (data, value) => {
