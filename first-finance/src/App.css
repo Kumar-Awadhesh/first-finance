@@ -163,3 +163,35 @@
   padding: 10px;
   background-color: rgb(251, 251, 251);
 }
+
+.progress-bar-active{
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 50px;
+  justify-content: center;
+  text-wrap: nowrap;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
+
+.progress-bar-active>div{
+  padding: 10px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+.progress-active{
+  border-bottom: 2px solid green;
+  background-color: lightgreen;
+}
+
+/* .loan-section-inactive{
+  background-color: lightcyan;
+  border-bottom: 2px solid green;
+} */
+
+.progress-active::before{
+  content: "\2713";
+  margin-right: 5px;
+  color: green;
+  font-weight: bold;
+}

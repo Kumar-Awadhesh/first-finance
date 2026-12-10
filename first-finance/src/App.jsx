@@ -11,6 +11,7 @@ import CoApplicantDetails from './components/home_loan/co_applicant_details'
 import DocumentUpload from './components/home_loan/document_upload'
 import LoanDetails from './components/home_loan/loan_Details'
 import LoanPreview from './components/loan_data/loan_preview'
+import ProgressBar from './components/progress_bar'
 import './App.css'
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
   return (
     <>
       <Navbar/>
+      <ProgressBar/>
       <Routes>
         <Route path='/' element={<Home/>} />
         <Route path='/home_loan_details' element={<HomeLoanDetails/>} />
