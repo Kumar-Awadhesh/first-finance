@@ -5,7 +5,7 @@ import { LoanContext } from "../context/loan_context";
 const ProgressBar = () => {
     const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
-            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewbBar, setPreviewBar,
+            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar,
             personalDetailsBar, setPersonalDetailsBar} = useContext(LoanContext);
 
 
@@ -21,7 +21,7 @@ const ProgressBar = () => {
                     <div className={incomeDetails ? "progress-active" : "income-details-inactive"}>Income Details</div>
                     <div className={coApplicantDetails ? "progress-active" : "co-applicant-details-inactive"}>Co-Applicant Details</div>
                     <div className={documentSection ? "progress-active" : "document-section-inactive"}>Document Section</div>
-                    <div className={previewbBar ? "progress-active" : "preview-bar-inactive"}>Preview & Submit</div>
+                    <div className={previewBar ? "progress-active" : "preview-bar-inactive"}>Preview & Submit</div>
                 </main>
         }
         </>

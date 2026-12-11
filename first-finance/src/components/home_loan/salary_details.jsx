@@ -11,7 +11,7 @@ const SalaryDetails = () => {
         }
     });
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
@@ -29,6 +29,12 @@ const SalaryDetails = () => {
         setLoanDetails(prev=> ({...prev, salaryData}))
         navigate('/co-applicant_details')
     }
+
+
+    useEffect(()=> {
+        setIncomeDetails(true);
+        setProgressBar(true);
+    },[])
 
    
 

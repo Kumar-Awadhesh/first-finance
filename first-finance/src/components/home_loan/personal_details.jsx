@@ -1,5 +1,5 @@
-import { useState, useContext } from "react";
-import {useNavigate} from "react-router-dom"
+import { useState, useEffect, useContext } from "react";
+import { useNavigate } from "react-router-dom"
 import { LoanContext } from "../../context/loan_context";
 
 
@@ -12,30 +12,35 @@ const PersonalDetails = () => {
         }
     })
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
-            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
-            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
+    const { loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
+        loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
+        coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar } = useContext(LoanContext);
 
 
     const userRegistration = (data, value) => {
-        setPersonalDetails(prev => ({...prev, [data]: value}))
+        setPersonalDetails(prev => ({ ...prev, [data]: value }))
     }
 
 
     const personalDetailsSubmission = () => {
         if (personalDetails.full_name === "" || personalDetails.date_of_birth === "" || personalDetails.mobile_number === "" ||
-            personalDetails.pan_number === "" || personalDetails. aadhaar_number === "" || personalDetails.marital_status === "" ||
+            personalDetails.pan_number === "" || personalDetails.aadhaar_number === "" || personalDetails.marital_status === "" ||
             personalDetails.address === ""
-        ){
+        ) {
             alert("All fields are mandatory to fill!");
             return;
         }
         sessionStorage.setItem("applicant_details", JSON.stringify(personalDetails))
-        setLoanDetails(prev=> ({...prev, personalDetails}))
+        setLoanDetails(prev => ({ ...prev, personalDetails }))
         navigate('/profession')
 
     }
-    console.log(loanDetails);
+
+
+    useEffect(() => {
+        setPersonalDetailsBar(true);
+        setPreviewBar(true);
+    }, [])
 
 
     return (
@@ -69,7 +74,7 @@ const PersonalDetails = () => {
                         </div>
                         <div>
                             <h5>Marital Status :</h5>
-                            <select className="select-options" value={personalDetails.marital_status} onChange={(e)=> userRegistration("marital_status", e.target.value)}>
+                            <select className="select-options" value={personalDetails.marital_status} onChange={(e) => userRegistration("marital_status", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Single">Single</option>
                                 <option value="Married">Married</option>
@@ -80,9 +85,9 @@ const PersonalDetails = () => {
                             <textarea placeholder="Enter your address" value={personalDetails.address} onChange={(e) => userRegistration("address", e.target.value)}></textarea>
                         </div>
                     </div>
-                    
+
                     <div className="submit-btn-container">
-                        <button onClick={()=> navigate("/loan_details")}>Back</button>
+                        <button onClick={() => navigate("/loan_details")}>Back</button>
                         <button onClick={personalDetailsSubmission} >Save & Next</button>
                     </div>
                 </div>

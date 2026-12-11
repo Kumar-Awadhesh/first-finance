@@ -8,7 +8,7 @@ const LoanDetails = () => {
     const [loanEmi, setLoanEmi] = useState(null)
     const navigate = useNavigate();
 
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
@@ -37,7 +37,12 @@ const LoanDetails = () => {
         setLoanDetails(prev=> ({...prev, loan_details}))
         navigate('/personal_details')
     }
-    console.log(loanDetails)
+    
+
+    useEffect(()=> {
+        setLoanDetailsBar(true);
+        setPreviewBar(true);
+    },[])
     
 
 

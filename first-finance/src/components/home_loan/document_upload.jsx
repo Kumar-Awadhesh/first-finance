@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoanContext } from "../../context/loan_context";
 
@@ -12,7 +12,7 @@ const DocumentUpload = () => {
     })
     const [checkBox, setCheckBox] = useState(false);
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
@@ -56,6 +56,12 @@ const DocumentUpload = () => {
             console.log("Document Submission error", error)
         }
     }
+
+
+    useEffect(()=> {
+        setDocumenteSection(true);
+        setProgressBar(true);
+    },[])
 
 
 

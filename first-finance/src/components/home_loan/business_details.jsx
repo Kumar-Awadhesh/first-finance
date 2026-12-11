@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoanContext } from "../../context/loan_context";
 
@@ -10,7 +10,7 @@ const BusinessDetails = () => {
             firm_name: "", firm_age: "", annual_income: ""        }
     });
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
@@ -25,7 +25,12 @@ const BusinessDetails = () => {
         setLoanDetails(prev=> ({...prev, applicantBusiness}));
         navigate('/co-applicant_details')
     }
-    console.log(loanDetails)
+    
+
+    useEffect(()=> {
+        setIncomeDetails(true);
+        setProgressBar(true);
+    },[])
 
 
     return (

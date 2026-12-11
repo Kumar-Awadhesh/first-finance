@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoanContext } from "../../context/loan_context";
 
@@ -12,7 +12,7 @@ const [coApplicant, setCoApplicant] = useState(()=> {
     }
 });
 const navigate = useNavigate();
-const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
+const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
 
@@ -34,7 +34,12 @@ const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, se
         setLoanDetails(prev=> ({...prev, coApplicant}));
         navigate('/document_upload')
     }
-    console.log(loanDetails)
+    
+
+    useEffect(()=> {
+        setCoApplicantDetails(true);
+        setProgressBar(true);
+    },[])
 
 
     return (

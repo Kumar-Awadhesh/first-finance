@@ -39,6 +39,14 @@
   margin-bottom: 20px;
 }
 
+.front-container>div>div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+
 .front-container>div>h5:last-child{
   width: 50%;
 }
@@ -175,8 +183,8 @@
 
 .progress-bar-active>div{
   padding: 10px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
 }
 
 .progress-active{
@@ -184,10 +192,6 @@
   background-color: lightgreen;
 }
 
-/* .loan-section-inactive{
-  background-color: lightcyan;
-  border-bottom: 2px solid green;
-} */
 
 .progress-active::before{
   content: "\2713";
