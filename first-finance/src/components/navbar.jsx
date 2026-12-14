@@ -24,7 +24,7 @@ const Navbar = () => {
                                     <h5 className="nav-link" onClick={()=> navigate("/home_loan_details")}>Home Loan</h5>
                                 </li>
                                 <li className="nav-item">
-                                    <h5 className="nav-link" >Personal Loan</h5>
+                                    <h5 className="nav-link" onClick={()=> navigate("/personal_loan_details")} >Personal Loan</h5>
                                 </li>
                                 <li className="nav-item">
                                     <h5 className="nav-link" tabIndex="-1" aria-disabled="true">Business Loan</h5>

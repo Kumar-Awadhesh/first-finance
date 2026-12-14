@@ -25,6 +25,7 @@ const Profession = () => {
         }
         sessionStorage.setItem("applicant_profession", JSON.stringify(profession));
         setLoanDetails(prev=> ({...prev, profession}));
+        setProfessionSection(true);
         if(profession.applicantProfession === "Salaried"){
             navigate("/salary_details")
         }
@@ -32,12 +33,12 @@ const Profession = () => {
             navigate("/business_details")
         }
     }
-    
 
-    useEffect(()=> {
-        setProfessionSection(true);
-        setProgressBar(true);
+
+     useEffect(()=> {
+        setProgressBar(true)
     },[])
+    
 
 
     return (
@@ -45,10 +46,13 @@ const Profession = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Professional Details</h3>
-                    <p className="alert-msg">* Select your profession carefully.</p>
+                    <p className="alert-msg">
+                        * Select your profession carefully. <br />
+                        * Mark with (*) are mandatory to fill !
+                    </p>
                     <div className="front-container">
                         <div>
-                            <h5>Profession :</h5>
+                            <h5>*Profession :</h5>
                             <select className="select-options" value={profession.applicantProfession} onChange={(e)=> professionSelection("applicantProfession", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Salaried">Salaried</option>

@@ -36,11 +36,15 @@
   flex-wrap: wrap;
   justify-content: space-between;
   margin: auto;
+  padding: 5px;
   margin-bottom: 20px;
+  border: 1px solid whitesmoke;
 }
+
 
 .front-container>div>div {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: 20px;
@@ -189,7 +193,7 @@
 
 .progress-active{
   border-bottom: 2px solid green;
-  background-color: lightgreen;
+  background-color: lightsteelblue;
 }
 
 
@@ -199,3 +203,8 @@
   color: green;
   font-weight: bold;
 }
+
+.progress-inactive{
+  background-color: lightgrey;
+}
+

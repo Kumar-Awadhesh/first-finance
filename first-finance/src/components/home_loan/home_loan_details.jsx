@@ -29,13 +29,13 @@ const HomeLoanDetails = () => {
         }
         sessionStorage.setItem("home_loan", JSON.stringify(homeLoan));
         setLoanDetails(prev => ({ ...prev, homeLoan }))
+        setLoanSection(true);
         navigate("/loan_details")
     }
-    
 
-    useEffect(() => {
-        setProgressBar(true);
-        setLoanSection(true);
+
+    useEffect(()=> {
+        setProgressBar(true)
     },[])
     
 
@@ -45,10 +45,13 @@ const HomeLoanDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Home Loan and Home Loan Type</h3>
-                    <p className="alert-msg">* Fill your Home Loan form carefully and verify before submission.</p>
+                    <p className="alert-msg">
+                        * Fill your Home Loan form carefully and verify before submission. <br />
+                        * Mark with (*) are mandatory to fill !
+                    </p>
                     <div className="front-container">
                         <div>
-                            <h5>Home Loan Type :</h5>
+                            <h5>*Home Loan Type :</h5>
                             <select className="select-options" value={homeLoan.homeLoanType} onChange={(e) => homeLoanData("homeLoanType", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="New Home Purchase">New Home Purchase</option>
@@ -57,15 +60,15 @@ const HomeLoanDetails = () => {
                             </select>
                         </div>
                         <div>
-                            <h5>Estimated Property Value :</h5>
+                            <h5>*Estimated Property Value :</h5>
                             <input type="number" placeholder="Enter property value" value={homeLoan.propertyValue} onChange={(e) => homeLoanData("propertyValue", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Loan Amount :</h5>
+                            <h5>*Loan Amount :</h5>
                             <input type="number" placeholder="Enter loan amount required" value={homeLoan.loanAmount} onChange={(e) => homeLoanData("loanAmount", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Loan Tenure :</h5>
+                            <h5>*Loan Tenure :</h5>
                             <select className="select-options" value={homeLoan.loanTenure} onChange={(e) => homeLoanData("loanTenure", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="5">5 Years</option>

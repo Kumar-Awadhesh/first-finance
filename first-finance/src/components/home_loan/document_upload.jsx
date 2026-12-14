@@ -51,6 +51,7 @@ const DocumentUpload = () => {
         try {
             sessionStorage.setItem("uploaded_document", JSON.stringify(document));
             setLoanDetails(prev=> ({...prev, document}))
+            setDocumenteSection(true);
             navigate("/loan_preview")
         } catch (error) {
             console.log("Document Submission error", error)
@@ -59,8 +60,7 @@ const DocumentUpload = () => {
 
 
     useEffect(()=> {
-        setDocumenteSection(true);
-        setProgressBar(true);
+        setProgressBar(true)
     },[])
 
 
@@ -71,36 +71,37 @@ const DocumentUpload = () => {
                 <div className="form-container">
                     <h3 className="form-header">Document Upload</h3>
                     <p className="alert-msg">* Upload all mandatory documents in pdf/jpg file format. <br />
-                        File size should not exceed 500kb!
+                        File size should not exceed 500kb! <br />
+                        * Mark with (*) are mandatory to fill !
                     </p>
                     <div className="front-container">
                         <div>
-                            <h5>Identity & Address Proof :</h5>
+                            <h5>*Identity & Address Proof :</h5>
                             <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("identity_proof", e.target.files[0])} />
-                                <p>Aadhaar Card and Pan card</p>
+                                <p>*Aadhaar Card and Pan card</p>
                             </b>
                         </div>
                         <div>
-                            <h5>Income Proof (Salaried) :</h5>
+                            <h5>*Income Proof (Salaried) :</h5>
                             <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("salary_proof", e.target.files[0])} />
                                 <p>Last 3 month'salary slip / Last 6 months bank statement</p>
                             </b>
                         </div>
                         <div>
-                            <h5>Income Proof (Business) :</h5>
+                            <h5>*Income Proof (Business) :</h5>
                             <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("business_proof", e.target.files[0])} />
                                 <p>Last 2 years ITR with computation / Last 6–12 months' business bank statement, GST registration/business proof.</p>
                             </b>
                         </div>
                         <div>
-                            <h5>Property Document :</h5>
+                            <h5>*Property Document :</h5>
                             <b><input type="file" placeholder="" accept="image/*,.pdf" onChange={(e) => documentSubmission("property_document", e.target.files[0])} />
                                 <p>Agreement / Property Ownership document</p>
                             </b>
                         </div>
                     </div>
                     <div className="consent-container">
-                        <b><input type="checkbox" checked={checkBox} onChange={(e)=> setCheckBox(e.target.checked)} />
+                        <b>*<input type="checkbox" checked={checkBox} onChange={(e)=> setCheckBox(e.target.checked)} />
                             <p>I consent to provide aadhaar details and credit bureau information to first finance.</p>
                         </b>
                     </div>

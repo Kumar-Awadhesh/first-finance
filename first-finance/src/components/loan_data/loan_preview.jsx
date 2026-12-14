@@ -14,14 +14,20 @@ const LoanPreview = () => {
 
 
     const loanPreviewSubmission = () => {
-
-    }
-    
-    
-    useEffect(()=> {
         setPreviewBar(true);
+        
+    }
+
+
+    if(loanDetails.length === 0){
+        navigate("/")
+    }
+
+
+    useEffect(()=> {
         setProgressBar(true);
     },[])
+    
 
 
     return (
@@ -119,7 +125,7 @@ const LoanPreview = () => {
                         <h4 className="form-header">Applicant Salary / Business Details</h4>
                         {
                             loanDetails?.applicantBusiness ? (
-                                <div>
+                                <div className="salary-business-container">
                                     <div>
                                         <h5>Company Name :</h5>
                                         <h5>{loanDetails?.applicantBusiness?.firm_name}</h5>

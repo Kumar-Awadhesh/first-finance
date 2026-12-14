@@ -27,13 +27,13 @@ const SalaryDetails = () => {
         }
         sessionStorage.setItem("applicant_salary_data", JSON.stringify(salaryData));
         setLoanDetails(prev=> ({...prev, salaryData}))
+        setIncomeDetails(true);
         navigate('/co-applicant_details')
     }
 
 
-    useEffect(()=> {
-        setIncomeDetails(true);
-        setProgressBar(true);
+     useEffect(()=> {
+        setProgressBar(true)
     },[])
 
    
@@ -43,18 +43,21 @@ const SalaryDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Salary and Organization Details </h3>
-                    <p className="alert-msg">* Fill your employer details and your work details carefully according to your work.</p>
+                    <p className="alert-msg">
+                        * Fill your employer details and your work details carefully according to your work. <br />
+                        * Mark with (*) are mandatory to fill !
+                    </p>
                     <div className="front-container">
                         <div>
-                            <h5>Company Name :</h5>
+                            <h5>*Company Name :</h5>
                             <input type="text" placeholder="Enter organization name" value={salaryData.company_name} onChange={(e) => salaryDetails("company_name", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Monthly Salary :</h5>
+                            <h5>*Monthly Salary :</h5>
                             <input type="number" placeholder="Enter loan amount required" value={salaryData.monthly_salary} onChange={(e) => salaryDetails("monthly_salary", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Work Experience (In Years) :</h5>
+                            <h5>*Work Experience (In Years) :</h5>
                             <select className="select-options" value={salaryData.work_experience} onChange={(e)=> salaryDetails("work_experience", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="1">1 Year</option>
@@ -66,7 +69,7 @@ const SalaryDetails = () => {
                             </select>
                         </div>
                         <div>
-                            <h5>Payment Mode :</h5>
+                            <h5>*Payment Mode :</h5>
                             <select className="select-options" value={salaryData.payment_mode} onChange={(e)=> salaryDetails("payment_mode", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Bank">Bank</option>

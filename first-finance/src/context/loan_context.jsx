@@ -1,11 +1,12 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 
 export const LoanContext = createContext();
 
 export const LoanProvider = ({children}) => {
     const [loanDetails, setLoanDetails] = useState([]);
-    const [progressBar, setProgressBar] = useState(true);
+    const [progressBar, setProgressBar] = useState(false);
     const [loanSection, setLoanSection] = useState(false);
     const [loanDetailsBar, setLoanDetailsBar] = useState(false);
     const [professionSection, setProfessionSection] = useState(false);
@@ -27,3 +28,15 @@ export const LoanProvider = ({children}) => {
         </LoanContext.Provider>
     )
 }
+
+const ScrollTop = () => {
+    const {pathname} = useLocation();
+
+    useEffect(()=> {
+        window.scrollTo({top: 0, left: 0, behavior: "instant"});
+    },[pathname])
+
+    return null;
+}
+
+export default ScrollTop;

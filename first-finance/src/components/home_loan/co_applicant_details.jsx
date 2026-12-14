@@ -32,14 +32,15 @@ const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, se
         }
         sessionStorage.setItem("co_applicant", JSON.stringify(coApplicant))
         setLoanDetails(prev=> ({...prev, coApplicant}));
+        setCoApplicantDetails(true);
         navigate('/document_upload')
     }
-    
 
-    useEffect(()=> {
-        setCoApplicantDetails(true);
-        setProgressBar(true);
+
+     useEffect(()=> {
+        setProgressBar(true)
     },[])
+    
 
 
     return (
@@ -47,10 +48,13 @@ const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, se
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Co-Applicant Details</h3>
-                    <p className="alert-msg">* Fill co-applicant details carefully according to their government ID.</p>
+                    <p className="alert-msg">
+                        * Fill co-applicant details carefully according to their government ID.
+                        * Mark with (*) are mandatory to fill !
+                    </p>
                     <div className="front-container">
                         <div>
-                            <h5>Relationship with Applicant :</h5>
+                            <h5>*Relationship with Applicant :</h5>
                             <select className="select-options" value={coApplicant.co_applicant_relation} onChange={(e)=> coApplicantSubmission("co_applicant_relation", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Spouse">Spouse</option>
@@ -61,23 +65,23 @@ const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, se
                             </select>
                         </div>
                         <div>
-                            <h5>Full Name :</h5>
+                            <h5>*Full Name :</h5>
                             <input type="text" placeholder="Enter full name" value={coApplicant.co_applicant_name} onChange={(e) => coApplicantSubmission("co_applicant_name", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Date of Birth :</h5>
+                            <h5>*Date of Birth :</h5>
                             <input type="date" placeholder="Select your date of birth" value={coApplicant.co_applicant_dob} onChange={(e) => coApplicantSubmission("co_applicant_dob", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Mobile Number :</h5>
+                            <h5>*Mobile Number :</h5>
                             <input type="text" placeholder="Enter mobile number" value={coApplicant.co_applicant_phone} onChange={(e) => coApplicantSubmission("co_applicant_phone", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Pan Number :</h5>
+                            <h5>*Pan Number :</h5>
                             <input type="text" placeholder="Enter pan number" value={coApplicant.co_applicant_pan} onChange={(e) => coApplicantSubmission("co_applicant_pan", e.target.value.toUpperCase())} />
                         </div>
                         <div>
-                            <h5>Aadhaar Number :</h5>
+                            <h5>*Aadhaar Number :</h5>
                             <input 
                             type="tel"        
                             inputMode="numeric"
@@ -89,7 +93,7 @@ const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, se
                             value={coApplicant.co_applicant_aadhaar} onChange={(e) => coApplicantSubmission("co_applicant_aadhaar", e.target.value.replace(/\D/g, "").slice(0, 12))} />                        
                         </div>
                         <div>
-                            <h5>Address :</h5>
+                            <h5>*Address :</h5>
                             <textarea name="" id="" placeholder="Enter your address" value={coApplicant.co_applicant_address} onChange={(e) => coApplicantSubmission("co_applicant_address", e.target.value)}></textarea>
                         </div>
                     </div>

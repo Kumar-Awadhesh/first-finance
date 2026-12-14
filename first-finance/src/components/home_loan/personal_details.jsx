@@ -32,15 +32,16 @@ const PersonalDetails = () => {
         }
         sessionStorage.setItem("applicant_details", JSON.stringify(personalDetails))
         setLoanDetails(prev => ({ ...prev, personalDetails }))
+        setPersonalDetailsBar(true);
         navigate('/profession')
 
     }
 
 
-    useEffect(() => {
-        setPersonalDetailsBar(true);
-        setPreviewBar(true);
-    }, [])
+     useEffect(()=> {
+        setProgressBar(true)
+    },[])
+
 
 
     return (
@@ -49,31 +50,32 @@ const PersonalDetails = () => {
                 <div className="form-container">
                     <h3 className="form-header">Personal Details</h3>
                     <p className="alert-msg">* Fill your personal details carefully, according to your government ID. <br />
-                        Any mistake to your details will lead to cancellation of your loan application.
+                        * Any mistake to your details will lead to cancellation of your loan application. <br />
+                        * Mark with (*) are mandatory to fill !
                     </p>
                     <div className="front-container">
                         <div>
-                            <h5>Full Name :</h5>
+                            <h5>*Full Name :</h5>
                             <input type="text" placeholder="Enter full name" value={personalDetails.full_name} onChange={(e) => userRegistration("full_name", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Date of Birth :</h5>
+                            <h5>*Date of Birth :</h5>
                             <input type="date" placeholder="Select your date of birth" value={personalDetails.date_of_birth} onChange={(e) => userRegistration("date_of_birth", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Mobile Number :</h5>
+                            <h5>*Mobile Number :</h5>
                             <input type="text" placeholder="Enter mobile number" value={personalDetails.mobile_number} onChange={(e) => userRegistration("mobile_number", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Pan Number :</h5>
+                            <h5>*Pan Number :</h5>
                             <input type="text" placeholder="Enter pan number" value={personalDetails.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
                         </div>
                         <div>
-                            <h5>Aadhaar Number :</h5>
+                            <h5>*Aadhaar Number :</h5>
                             <input type="text" placeholder="Enter aadhaar number" value={personalDetails.aadhaar_number} onChange={(e) => userRegistration("aadhaar_number", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Marital Status :</h5>
+                            <h5>*Marital Status :</h5>
                             <select className="select-options" value={personalDetails.marital_status} onChange={(e) => userRegistration("marital_status", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="Single">Single</option>
@@ -81,7 +83,7 @@ const PersonalDetails = () => {
                             </select>
                         </div>
                         <div>
-                            <h5>Address :</h5>
+                            <h5>*Address :</h5>
                             <textarea placeholder="Enter your address" value={personalDetails.address} onChange={(e) => userRegistration("address", e.target.value)}></textarea>
                         </div>
                     </div>

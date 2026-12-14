@@ -35,13 +35,13 @@ const LoanDetails = () => {
         }
         sessionStorage.setItem("evaluate_loan", JSON.stringify(loan_details))
         setLoanDetails(prev=> ({...prev, loan_details}))
+        setLoanDetailsBar(true);
         navigate('/personal_details')
     }
-    
+
 
     useEffect(()=> {
-        setLoanDetailsBar(true);
-        setPreviewBar(true);
+        setProgressBar(true)
     },[])
     
 
@@ -51,7 +51,8 @@ const LoanDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Loan Details and Loan Tenure Details</h3>
-                    <p className="alert-msg">* Confirm your home loan type, property value, loan tenure, eligible amount and monthly EMI</p>
+                    <p className="alert-msg">
+                        * Confirm your home loan type, property value, loan tenure, eligible amount and monthly EMI</p>
                     <div className="front-container">
                         <div>
                             <h5>Home Loan Type :</h5>

@@ -23,14 +23,15 @@ const BusinessDetails = () => {
     const businessDetailsSubmission = () => {
         sessionStorage.setItem("applicant_business", JSON.stringify(applicantBusiness))
         setLoanDetails(prev=> ({...prev, applicantBusiness}));
+        setIncomeDetails(true);
         navigate('/co-applicant_details')
     }
-    
 
-    useEffect(()=> {
-        setIncomeDetails(true);
-        setProgressBar(true);
+
+     useEffect(()=> {
+        setProgressBar(true)
     },[])
+    
 
 
     return (
@@ -38,13 +39,17 @@ const BusinessDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Professional Details</h3>
+                    <p>
+                        * Fill your business details carefully! <br />
+                        * Mark with (*) are mandatory to fill !
+                    </p>
                     <div className="front-container">
                         <div>
-                            <h5>Firm Name :</h5>
+                            <h5>*Firm Name :</h5>
                             <input type="text" placeholder="Enter business name" value={applicantBusiness.firm_name} onChange={(e) => businessSubmission("firm_name", e.target.value)} />
                         </div>
                         <div>
-                            <h5>Business Age (In Years) :</h5>
+                            <h5>*Business Age (In Years) :</h5>
                             <select className="select-options" value={applicantBusiness.firm_age} onChange={(e)=> businessSubmission("firm_age", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="one">1 Year</option>
@@ -56,7 +61,7 @@ const BusinessDetails = () => {
                             </select>
                         </div>
                         <div>
-                            <h5>Gross Annual Income :</h5>
+                            <h5>*Gross Annual Income :</h5>
                             <input type="number" placeholder="Enter gross annual income" value={applicantBusiness.annual_income} onChange={(e) => businessSubmission("annual_income", e.target.value)} />
                         </div>
                     </div>
