@@ -108,6 +108,26 @@ const LoanPreview = () => {
                             <h5>{loanDetails?.personalDetails?.mobile_number}</h5>
                         </div>
                         <div>
+                            {
+                                loanDetails?.personalDetails?.father_name ? (
+                                    <h5>
+                                        Father's Name :
+                                        {loanDetails?.personalDetails?.father_name}
+                                    </h5>
+                                ) : ""
+                            }
+                        </div>
+                        <div>
+                            {
+                                loanDetails?.personalDetails?.mother_name ? (
+                                    <h5>
+                                        Mother's Name :
+                                        {loanDetails?.personalDetails?.mother_name}
+                                    </h5>
+                                ) : ""
+                            }
+                        </div>
+                        <div>
                             <h5>Address :</h5>
                             <h5>{loanDetails?.personalDetails?.address}</h5>
                         </div>
@@ -138,6 +158,22 @@ const LoanPreview = () => {
                                         <h5>Company / Firm Age :</h5>
                                         <h5>{loanDetails?.applicantBusiness?.firm_age}</h5>
                                     </div>
+                                    {
+                                        loanDetails?.applicantBusiness?.firm_establishment_date ? (
+                                            <div>
+                                                <h5>*Firm Establishment Date :</h5>
+                                                <h5>{ loanDetails?.applicantBusiness?.firm_establishmen }</h5>
+                                            </div>
+                                        ) : ""
+                                    }
+                                    {
+                                        loanDetails?.applicantBusiness?.firm_address ? (
+                                            <div>
+                                                <h5>*Firm Address :</h5>
+                                                <h5>{ loanDetails?.applicantBusiness?.firm_address }</h5>
+                                            </div>
+                                        ) : ""
+                                    }
                                 </div>
                             ):(
                                 <div>

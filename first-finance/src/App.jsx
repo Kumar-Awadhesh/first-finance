@@ -12,6 +12,7 @@ import DocumentUpload from './components/home_loan/document_upload'
 import LoanDetails from './components/home_loan/loan_Details'
 import LoanPreview from './components/loan_data/loan_preview'
 import PersonalLoan from './components/personal_loan/personal_loan'
+import BusinessLoan from './components/business_loan/business_loan'
 import ProgressBar from './components/progress_bar'
 import ScrollTop from './context/loan_context'
 import './App.css'
@@ -36,6 +37,7 @@ function App() {
         <Route path='/document_upload' element={<DocumentUpload/>} />
         <Route path='/loan_preview' element={<LoanPreview/>}/>
         <Route path='/personal_loan_details' element={<PersonalLoan/>} />
+        <Route path='/business_loan' element={<BusinessLoan/>} />
       </Routes>
     </>
   )
