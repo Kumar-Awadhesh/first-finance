@@ -48,21 +48,30 @@ const BusinessDetails = () => {
                             <h5>*Firm Name :</h5>
                             <input type="text" placeholder="Enter business name" value={applicantBusiness.firm_name} onChange={(e) => businessSubmission("firm_name", e.target.value)} />
                         </div>
+                        
                         <div>
                             <h5>*Business Age (In Years) :</h5>
                             <select className="select-options" value={applicantBusiness.firm_age} onChange={(e)=> businessSubmission("firm_age", e.target.value)}>
                                 <option value="">Select</option>
-                                <option value="one">1 Year</option>
-                                <option value="two">2 Years</option>
-                                <option value="three">3 Years</option>
-                                <option value="four">4 Years</option>
-                                <option value="five">5 Years</option>
-                                <option value="more">More Than 5 Years</option>
+                                <option value="1">1 Year</option>
+                                <option value="2">2 Years</option>
+                                <option value="3">3 Years</option>
+                                <option value="4">4 Years</option>
+                                <option value="5">5 Years</option>
+                                <option value="More than 5 year">More Than 5 Years</option>
                             </select>
                         </div>
                         <div>
                             <h5>*Gross Annual Income :</h5>
                             <input type="number" placeholder="Enter gross annual income" value={applicantBusiness.annual_income} onChange={(e) => businessSubmission("annual_income", e.target.value)} />
+                        </div>
+                        <div>
+                            <h5>*Firm Establisment Date :</h5>
+                            <input type="date" value={applicantBusiness.firm_establisment_date} onChange={(e) => businessSubmission("firm_establisment_date", e.target.value)} />
+                        </div>
+                         <div>
+                            <h5>*Firm Address :</h5>
+                            <textarea type="text" placeholder="Enter firm address" value={applicantBusiness.firm_address} onChange={(e) => businessSubmission("firm_address", e.target.value)} />
                         </div>
                     </div>
 

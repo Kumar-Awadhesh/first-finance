@@ -15,6 +15,9 @@ export const LoanProvider = ({children}) => {
     const [documentSection, setDocumenteSection] = useState(false);
     const [previewBar, setPreviewBar] = useState(false);
     const [personalDetailsBar, setPersonalDetailsBar] = useState(false);
+    const [homeLoanStatusBars, setHomeLoanStatusBars] = useState(false);
+    const [personalLoanStatusBars, setPersonalLoanStatusBars] = useState(false);
+    const [businessLoanStatusbars, setBusinessLoanStatusbars] = useState(false);
 
 
     return(
@@ -22,7 +25,8 @@ export const LoanProvider = ({children}) => {
             loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar, 
-            personalDetailsBar, setPersonalDetailsBar
+            personalDetailsBar, setPersonalDetailsBar, homeLoanStatusBars, setHomeLoanStatusBars, businessLoanStatusbars, setBusinessLoanStatusbars,
+            personalLoanStatusBars, setPersonalLoanStatusBars
         }}>
             {children}
         </LoanContext.Provider>

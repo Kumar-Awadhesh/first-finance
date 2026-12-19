@@ -64,15 +64,35 @@ const PersonalDetails = () => {
                         </div>
                         <div>
                             <h5>*Mobile Number :</h5>
-                            <input type="text" placeholder="Enter mobile number" value={personalDetails.mobile_number} onChange={(e) => userRegistration("mobile_number", e.target.value)} />
+                            <input 
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[6-9][0-9]{10}"
+                            minLength={10}
+                            maxLength={10}
+                            placeholder="Enter mobile number" 
+                            value={personalDetails.mobile_number} onChange={(e) => userRegistration("mobile_number", e.target.value)} />
                         </div>
                         <div>
                             <h5>*Pan Number :</h5>
-                            <input type="text" placeholder="Enter pan number" value={personalDetails.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
+                            <input 
+                            type="text" 
+                            placeholder="Enter pan number" 
+                            pattern="/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/"
+                            minLength={10}
+                            maxLength={10}
+                            value={personalDetails.pan_number} onChange={(e) => userRegistration("pan_number", e.target.value.toUpperCase())} />
                         </div>
                         <div>
                             <h5>*Aadhaar Number :</h5>
-                            <input type="text" placeholder="Enter aadhaar number" value={personalDetails.aadhaar_number} onChange={(e) => userRegistration("aadhaar_number", e.target.value)} />
+                            <input 
+                            type="text" 
+                            inputMode="numeric"
+                            pattern="[0-9]{12}"
+                            maxLength={12}
+                            minLength={12}
+                            placeholder="Enter aadhaar number" 
+                            value={personalDetails.aadhaar_number} onChange={(e) => userRegistration("aadhaar_number", e.target.value)} />
                         </div>
                         <div>
                             <h5>*Marital Status :</h5>

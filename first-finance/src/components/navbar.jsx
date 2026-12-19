@@ -1,8 +1,12 @@
 import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { LoanContext } from "../context/loan_context";
 
 
 const Navbar = () => {
     const navigate = useNavigate();
+    const {homeLoanStatusBars, setHomeLoanStatusBars, businessLoanStatusbars, setBusinessLoanStatusbars,
+            personalLoanStatusBars, setPersonalLoanStatusBars} = useContext(LoanContext);
 
 
 
@@ -21,13 +25,28 @@ const Navbar = () => {
                                     <h5 className="nav-link active" aria-current="page" onClick={()=> navigate('/')}>Home</h5>
                                 </li>
                                 <li className="nav-item">
-                                    <h5 className="nav-link" onClick={()=> navigate("/home_loan_details")}>Home Loan</h5>
+                                    <h5 className="nav-link" onClick={()=> {
+                                        setHomeLoanStatusBars(true);
+                                        setPersonalLoanStatusBars(false);
+                                        setBusinessLoanStatusbars(false);
+                                        navigate("/home_loan_details")
+                                        }}>Home Loan</h5>
                                 </li>
                                 <li className="nav-item">
-                                    <h5 className="nav-link" onClick={()=> navigate("/personal_loan_details")} >Personal Loan</h5>
+                                    <h5 className="nav-link" onClick={()=> {
+                                        setPersonalLoanStatusBars(true);
+                                        setHomeLoanStatusBars(false);
+                                        setBusinessLoanStatusbars(false);
+                                        navigate("/personal_loan")
+                                    }} >Personal Loan</h5>
                                 </li>
                                 <li className="nav-item">
-                                    <h5 className="nav-link" tabIndex="-1" aria-disabled="true">Business Loan</h5>
+                                    <h5 className="nav-link" tabIndex="-1" aria-disabled="true" onClick={()=> {
+                                        setBusinessLoanStatusbars(true);
+                                        setPersonalLoanStatusBars(false);
+                                        setHomeLoanStatusBars(false);
+                                        navigate("/business_loan")
+                                    }}>Business Loan</h5>
                                 </li>
                             </ul>
                         </div>
