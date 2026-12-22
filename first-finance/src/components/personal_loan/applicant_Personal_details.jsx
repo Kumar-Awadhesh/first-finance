@@ -15,7 +15,9 @@ const ApplicantPersonalDetails = () => {
     const navigate = useNavigate();
     const { loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
         loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
-        coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar } = useContext(LoanContext);
+        coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar, personalLoanStatusBars,
+        setPersonalLoanStatusBars, businessLoanStatusbars, setBusinessLoanStatusbars, homeLoanStatusBars, setHomeLoanStatusBars
+    } = useContext(LoanContext);
 
 
     const personalDetailsSubmission = (data, value) => {
@@ -41,7 +43,10 @@ const ApplicantPersonalDetails = () => {
 
 
     useEffect(() => {
-        setProgressBar(true)
+        setProgressBar(true);
+        setPersonalLoanStatusBars(true);
+        setBusinessLoanStatusbars(false);
+        setHomeLoanStatusBars(false);
     }, [])
 
 

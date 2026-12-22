@@ -7,35 +7,40 @@ const PersonalLoan = () => {
     const [personalLoan, setPersonalLoan] = useState(() => {
         const personal_loan = sessionStorage.getItem("personal_loan");
         return personal_loan ? JSON.parse(personal_loan) : {
-            personalLoanType: "", propertyValue: "", loanAmount: "", loanTenure: ""
+            personalLoanType: "", personalLoanAmount: "", personalLoanTenure: ""
         }
     })
     const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar,
-            personalDetailsBar, setPersonalDetailsBar} = useContext(LoanContext)
+            personalDetailsBar, setPersonalDetailsBar, personalLoanStatusBars, setPersonalLoanStatusBars, businessLoanStatusbars,
+            setBusinessLoanStatusbars, homeLoanStatusBars, setHomeLoanStatusBars
+        } = useContext(LoanContext)
     const navigate = useNavigate();
 
 
     const personalLoanData = (data, value) => {
-        setHomeLoan(prev => ({ ...prev, [data]: value }))
+        setPersonalLoan(prev => ({ ...prev, [data]: value }))
     }
 
 
     const personalLoanSubmission = () => {
-        if (personalLoan.personalLoanType === "" || personalLoan.propertyValue === "" || personalLoan.loanAmount === "" || personalLoan.loanTenure === ""){
+        if (personalLoan.personalLoanType === "" || personalLoan.personalLoanAmount === "" || personalLoan.personalLoanTenure === ""){
             alert("All fields are mandatory to fill!");
             return;
         }
         sessionStorage.setItem("personal_loan", JSON.stringify(personalLoan));
         setLoanDetails(prev => ({ ...prev, personalLoan }))
         setLoanSection(true);
-        navigate("/loan_details")
+        navigate("/applicant_personal_details")
     }
 
 
     useEffect(()=> {
-        setProgressBar(true)
+        setProgressBar(true);
+        setPersonalLoanStatusBars(true);
+        setBusinessLoanStatusbars(false);
+        setHomeLoanStatusBars(false);
     },[])
     
 
@@ -44,7 +49,7 @@ const PersonalLoan = () => {
         <>
             <main className="loan-container">
                 <div className="form-container">
-                    <h3 className="form-header">Home Loan and Home Loan Type</h3>
+                    <h3 className="form-header">Personal Loan Details</h3>
                     <p className="alert-msg">
                         * Fill your Personal Loan form carefully and verify before submission. <br />
                         * Mark with (*) are mandatory to fill !
@@ -65,11 +70,11 @@ const PersonalLoan = () => {
                         </div>
                         <div>
                             <h5>*Loan Amount :</h5>
-                            <input type="number" placeholder="Enter loan amount required" value={personalLoan.loanAmount} onChange={(e) => personalLoanData("loanAmount", e.target.value)} />
+                            <input type="number" placeholder="Enter loan amount required" value={personalLoan.personalLoanAmount} onChange={(e) => personalLoanData("personalLoanAmount", e.target.value)} />
                         </div>
                         <div>
                             <h5>*Loan Tenure :</h5>
-                            <select className="select-options" value={personalLoan.loanTenure} onChange={(e) => personalLoanData("loanTenure", e.target.value)}>
+                            <select className="select-options" value={personalLoan.personalLoanTenure} onChange={(e) => personalLoanData("personalLoanTenure", e.target.value)}>
                                 <option value="">Select</option>
                                 <option value="1">1 Years</option>
                                 <option value="2">2 Years</option>

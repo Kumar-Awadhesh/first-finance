@@ -45,7 +45,7 @@ const Navbar = () => {
                                         setBusinessLoanStatusbars(true);
                                         setPersonalLoanStatusBars(false);
                                         setHomeLoanStatusBars(false);
-                                        navigate("/business_loan")
+                                        navigate("/firm_details")
                                     }}>Business Loan</h5>
                                 </li>
                             </ul>
