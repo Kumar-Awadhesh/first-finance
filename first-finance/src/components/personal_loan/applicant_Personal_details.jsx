@@ -31,12 +31,12 @@ const ApplicantPersonalDetails = () => {
             personalDetails.address === "" || personalDetails.father_name == "" || personalDetails.mother_name === "" || 
             personalDetails.mobile_number === "" || personalDetails.state === "", personalDetails.district === "", personalDetails.pincode === ""
         ) {
-            alert("All fields are mandatory to fill!");
+            alert("Fields mark with (*) are mandatory to fill!");
             return;
         }
         sessionStorage.setItem("personal_details", JSON.stringify(personalDetails))
         setLoanDetails(prev => ({ ...prev, personalDetails }))
-        setLoanDetailsBar(true);
+        setPersonalDetailsBar(true);
         navigate('/profession')
 
     }
@@ -55,7 +55,7 @@ const ApplicantPersonalDetails = () => {
         <>
             <main className="loan-container">
                 <div className="form-container">
-                    <h3 className="form-header">Personal Loan and Personal Details</h3>
+                    <h3 className="form-header">Applicant Personal Details</h3>
                     <p className="alert-msg">* Fill your personal details carefully, according to your government ID. <br />
                         Any mistake to your details will lead to cancellation of your loan application. <br />
                         * Mark with (*) are mandatory to fill !

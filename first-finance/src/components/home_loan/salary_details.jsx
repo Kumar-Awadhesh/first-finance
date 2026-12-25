@@ -28,7 +28,7 @@ const SalaryDetails = () => {
         sessionStorage.setItem("applicant_salary_data", JSON.stringify(salaryData));
         setLoanDetails(prev=> ({...prev, salaryData}))
         setIncomeDetails(true);
-        navigate('/co-applicant_details')
+        navigate('/loan_details')
     }
 
 

@@ -7,13 +7,13 @@ const FirmDetails = () => {
     const [firmDetails, setFirmDetails] = useState(() => {
         const firm_details = sessionStorage.getItem("firm_details");
         return firm_details ? JSON.parse(firm_details) : {
-            business_type: "", industry_type: "", business_anuual_income: "", business_pan: "", gstin: "",
+            business_type: "", industry_type: "", business_annual_income: "", business_pan: "", gstin: "",
             udyam: "", premise_owneship: ""
         }
     })
     const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
             loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
-            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar,
+            businessDetailsBar, setBusinessDetailsBar, coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar,
             personalDetailsBar, setPersonalDetailsBar, personalLoanStatusBars, setPersonalLoanStatusBars, businessLoanStatusbars,
             setBusinessLoanStatusbars, homeLoanStatusBars, setHomeLoanStatusBars
         } = useContext(LoanContext)
@@ -32,14 +32,14 @@ const FirmDetails = () => {
         }
         sessionStorage.setItem("firm_details", JSON.stringify(firmDetails));
         setLoanDetails(prev => ({ ...prev, firmDetails }))
-        setLoanSection(true);
-        navigate("/loan_details")
+        setBusinessDetailsBar(true);
+        navigate("/business_loan")
     }
 
 
     useEffect(()=> {
         setProgressBar(true);
-        setFirmDetailsStatusbars(true);
+        setBusinessLoanStatusbars(true);
         setPersonalLoanStatusBars(false);
         setHomeLoanStatusBars(false);
     },[])
@@ -50,7 +50,7 @@ const FirmDetails = () => {
         <>
             <main className="loan-container">
                 <div className="form-container">
-                    <h3 className="form-header">Firm Details</h3>
+                    <h3 className="form-header">Business / Firm Details</h3>
                     <p className="alert-msg">
                         * Fill your Firm details carefully and verify before submission. <br />
                         * Mark with (*) are mandatory to fill !
@@ -83,10 +83,13 @@ const FirmDetails = () => {
                         </div>
                         <div>
                             <h5>*Business Annual Income :</h5>
-                            <input type="number"
+                            <input 
+                            type="number"
+                            inputMode="numeric"
+                            minLength={6}
                             placeholder="Enter business annual income"
-                            value={firmDetails.business_anuual_income}
-                            onCha={(e)=> firmDetailsData("business_anuual_income", e.target.value())}
+                            value={firmDetails.business_annual_income}
+                            onChange={(e)=> firmDetailsData("business_annual_income", e.target.value)}
                             />
                         </div>
                         <div>
@@ -103,8 +106,8 @@ const FirmDetails = () => {
                         <div>
                             <h5>GSTIN(Optional) :</h5>
                             <input 
-                            type="number" 
-                            inputMode="numeric"
+                            type="text" 
+                            inputMode="text"
                             minLength={15}
                             maxLength={15}
                             placeholder="Enter GSTIN number" 

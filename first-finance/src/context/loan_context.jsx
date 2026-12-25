@@ -11,6 +11,7 @@ export const LoanProvider = ({children}) => {
     const [loanDetailsBar, setLoanDetailsBar] = useState(false);
     const [professionSection, setProfessionSection] = useState(false);
     const [incomeDetails, setIncomeDetails] = useState(false);
+    const [businessDetailsBar, setBusinessDetailsBar] = useState(false);
     const [coApplicantDetails, setCoApplicantDetails] = useState(false);
     const [documentSection, setDocumenteSection] = useState(false);
     const [previewBar, setPreviewBar] = useState(false);
@@ -23,7 +24,7 @@ export const LoanProvider = ({children}) => {
     return(
         <LoanContext.Provider value={{
             loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection,
-            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
+            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails, businessDetailsBar, setBusinessDetailsBar,
             coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar, 
             personalDetailsBar, setPersonalDetailsBar, homeLoanStatusBars, setHomeLoanStatusBars, businessLoanStatusbars, setBusinessLoanStatusbars,
             personalLoanStatusBars, setPersonalLoanStatusBars

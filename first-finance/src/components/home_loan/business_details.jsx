@@ -7,7 +7,9 @@ const BusinessDetails = () => {
     const [applicantBusiness, setApplicantBusiness] = useState(()=> {
         const business = sessionStorage.getItem("applicant_business");
         return business ? JSON.parse(business) : {
-            firm_name: "", firm_age: "", annual_income: ""        }
+            firm_name: "", firm_age: "", annual_income: "", business_annual_income: "",
+            firm_establisment_date: "", firm_address: ""        
+        }
     });
     const navigate = useNavigate();
     const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
@@ -24,7 +26,9 @@ const BusinessDetails = () => {
         sessionStorage.setItem("applicant_business", JSON.stringify(applicantBusiness))
         setLoanDetails(prev=> ({...prev, applicantBusiness}));
         setIncomeDetails(true);
-        navigate('/co-applicant_details')
+        loanDetails.homeLoan ?
+        navigate('/co-applicant_details') :
+        navigate('/loan_details')
     }
 
 
@@ -39,7 +43,7 @@ const BusinessDetails = () => {
             <main className="loan-container">
                 <div className="form-container">
                     <h3 className="form-header">Professional Details</h3>
-                    <p>
+                    <p className="alert-msg">
                         * Fill your business details carefully! <br />
                         * Mark with (*) are mandatory to fill !
                     </p>

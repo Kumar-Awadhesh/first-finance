@@ -33,6 +33,8 @@ const PersonalDetails = () => {
         sessionStorage.setItem("applicant_details", JSON.stringify(personalDetails))
         setLoanDetails(prev => ({ ...prev, personalDetails }))
         setPersonalDetailsBar(true);
+        loanDetails?.businessLoan ?
+        navigate("/co-applicant_details") :
         navigate('/profession')
 
     }
@@ -109,7 +111,7 @@ const PersonalDetails = () => {
                     </div>
 
                     <div className="submit-btn-container">
-                        <button onClick={() => navigate("/loan_details")}>Back</button>
+                        <button onClick={() => navigate("/profession")}>Back</button>
                         <button onClick={personalDetailsSubmission} >Save & Next</button>
                     </div>
                 </div>

@@ -6,28 +6,27 @@ import { useNavigate } from "react-router-dom";
 const LoanPreview = () => {
 
 
-
     const navigate = useNavigate();
-    const {loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
-            loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
-            coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar} = useContext(LoanContext);
+    const { loanDetails, setLoanDetails, progressBar, setProgressBar, loanSection, setLoanSection, personalDetailsBar, setPersonalDetailsBar,
+        loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
+        coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar } = useContext(LoanContext);
 
 
     const loanPreviewSubmission = () => {
         setPreviewBar(true);
-        
+
     }
+    console.log(loanDetails)
 
-
-    if(loanDetails.length === 0){
+    if (loanDetails.length === 0) {
         navigate("/")
     }
 
 
-    useEffect(()=> {
+    useEffect(() => {
         setProgressBar(true);
-    },[])
-    
+    }, [])
+
 
 
     return (
@@ -36,31 +35,61 @@ const LoanPreview = () => {
                 <div className="form-container">
                     <h3 className="form-header">Loan Details and Loan Preview</h3>
                     <p className="alert-msg">* Verify Loan Details and applicant and Co-Applicant Details <br />
-                    * If You need to make any changes to the application form, click edit button and make any neccesary changes.
+                        * If You need to make any changes to the application form, click edit button and make any neccesary changes.
                     </p>
                     <div className="front-container">
-                        <div>
-                            <h5>Home Loan Type :</h5>
-                            <h5>
-                                {loanDetails?.homeLoan?.homeLoanType}
-                            </h5>
-                        </div>
-                        <div>
-                            <h5>Loan Amount :</h5>
-                            <h5>{loanDetails?.homeLoan?.loanAmount}
-                            </h5>
-                        </div>
-                        <div>
-                            <h5>Loan Tenure :</h5>
-                            <h5>{loanDetails?.homeLoan?.loanTenure}
-                            </h5>
-                        </div>
-                        <div>
-                            <h5>Property Value :</h5>
-                            <h5>
-                                {loanDetails?.homeLoan?.propertyValue}
-                            </h5>
-                        </div>
+                        {
+                            loanDetails.homeLoan &&
+                            <div>
+                                <div>
+                                    <h5>Home Loan Type :</h5>
+                                    <h5>
+                                        {loanDetails?.homeLoan?.homeLoanType}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Loan Amount :</h5>
+                                    <h5>{loanDetails?.homeLoan?.loanAmount}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Loan Tenure :</h5>
+                                    <h5>{loanDetails?.homeLoan?.loanTenure}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Property Value :</h5>
+                                    <h5>{loanDetails?.loan_details?.propertyValue}</h5>
+                                </div>
+                            </div>
+                        }
+                        {   loanDetails.businessLoan &&
+                            <div>
+                                <div>
+                                    <h5>Business Loan Type :</h5>
+                                    <h5>
+                                        {loanDetails?.businessLoan?.loan_type}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Loan Amount :</h5>
+                                    <h5>{loanDetails?.businessLoan?.loan_amount_requested}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Loan Tenure :</h5>
+                                    <h5>{loanDetails?.businessLoan?.preferred_tenure}
+                                    </h5>
+                                </div>
+                                <div>
+                                    <h5>Loan Purpose :</h5>
+                                    <h5>{loanDetails?.businessLoan?.loan_purpose}</h5>
+                                </div>
+                            </div>
+                        }
+                        {
+                            loanDetails.personalLoan
+                        }
                         <h4 className="form-header">Loan Eligibilities and Monthly EMI</h4>
                         <div>
                             <h5>Loan Requested :</h5>
@@ -71,10 +100,6 @@ const LoanPreview = () => {
                         <div>
                             <h5>Eligible Loan Amount :</h5>
                             <h5>{loanDetails?.loan_details?.eligibleLoan}</h5>
-                        </div>
-                        <div>
-                            <h5>Property Value :</h5>
-                            <h5>{loanDetails?.loan_details?.propertyValue}</h5>
                         </div>
                         <div>
                             <h5>Monthly EMI :</h5>
@@ -137,7 +162,7 @@ const LoanPreview = () => {
                             <h5>{
                                 loanDetails?.profession?.applicantProfession ? (
                                     loanDetails?.profession?.applicantProfession
-                                ):(
+                                ) : (
                                     loanDetails?.profession?.salaryData
                                 )
                             }</h5>
@@ -151,7 +176,7 @@ const LoanPreview = () => {
                                         <h5>{loanDetails?.applicantBusiness?.firm_name}</h5>
                                     </div>
                                     <div>
-                                        <h5>Annual Income</h5>
+                                        <h5>Annual Income :</h5>
                                         <h5>{loanDetails?.applicantBusiness?.annual_income}</h5>
                                     </div>
                                     <div>
@@ -162,7 +187,7 @@ const LoanPreview = () => {
                                         loanDetails?.applicantBusiness?.firm_establishment_date ? (
                                             <div>
                                                 <h5>*Firm Establishment Date :</h5>
-                                                <h5>{ loanDetails?.applicantBusiness?.firm_establishmen }</h5>
+                                                <h5>{loanDetails?.applicantBusiness?.firm_establishmen}</h5>
                                             </div>
                                         ) : ""
                                     }
@@ -170,12 +195,12 @@ const LoanPreview = () => {
                                         loanDetails?.applicantBusiness?.firm_address ? (
                                             <div>
                                                 <h5>*Firm Address :</h5>
-                                                <h5>{ loanDetails?.applicantBusiness?.firm_address }</h5>
+                                                <h5>{loanDetails?.applicantBusiness?.firm_address}</h5>
                                             </div>
                                         ) : ""
                                     }
                                 </div>
-                            ):(
+                            ) : (
                                 <div>
                                     <div>
                                         <h5>Employer Name :</h5>
@@ -197,38 +222,38 @@ const LoanPreview = () => {
                             )
                         }
                         <h4 className="form-header">Co-Applicant Details</h4>
-                            <div>
-                                <h5>Co-Applicant Name :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_name}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Date of Birth :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_dob}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Relation with Applicant :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_relation}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Aadhaar Number :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_aadhaar}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Pan Number :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_pan}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Mobile Number :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_phone}</h5>
-                            </div>
-                            <div>
-                                <h5>Co-Applicant Address :</h5>
-                                <h5>{loanDetails?.coApplicant?.co_applicant_address}</h5>
-                            </div>
+                        <div>
+                            <h5>Co-Applicant Name :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_name}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Date of Birth :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_dob}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Relation with Applicant :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_relation}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Aadhaar Number :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_aadhaar}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Pan Number :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_pan}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Mobile Number :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_phone}</h5>
+                        </div>
+                        <div>
+                            <h5>Co-Applicant Address :</h5>
+                            <h5>{loanDetails?.coApplicant?.co_applicant_address}</h5>
+                        </div>
                     </div>
 
                     <div className="submit-btn-container">
-                        <button onClick={()=> navigate("/home_loan_details")}>Edit</button>
+                        <button onClick={() => navigate("/home_loan_details")}>Edit</button>
                         <button onClick={loanPreviewSubmission} >Submit</button>
                     </div>
                 </div>

@@ -7,7 +7,7 @@ const ProgressBar = () => {
         loanDetailsBar, setLoanDetailsBar, professionSection, setProfessionSection, incomeDetails, setIncomeDetails,
         coApplicantDetails, setCoApplicantDetails, documentSection, setDocumenteSection, previewBar, setPreviewBar,
         personalDetailsBar, setPersonalDetailsBar, homeLoanStatusBars, setHomeLoanStatusBars, businessLoanStatusbars, setBusinessLoanStatusbars,
-        personalLoanStatusBars, setPersonalLoanStatusBars } = useContext(LoanContext);
+        personalLoanStatusBars, setPersonalLoanStatusBars, businessDetailsBar, setBusinessDetailsBar } = useContext(LoanContext);
 
 
 
@@ -41,6 +41,7 @@ const ProgressBar = () => {
             {
                 progressBar && businessLoanStatusbars &&
                 <main className={progressBar ? "progress-bar-active" : "progress-bar-inactive"}>
+                    <div className={businessDetailsBar ? "progress-active" : "progress-inactive"}>Business Details</div>
                     <div className={loanSection ? "progress-active" : "progress-inactive"}>Loan Section</div>
                     <div className={loanDetailsBar ? "progress-active" : "progress-inactive"}>Loan Details</div>
                     <div className={personalDetailsBar ? "progress-active" : "progress-inactive"}>Personal Details</div>

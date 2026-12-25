@@ -13,6 +13,7 @@ import LoanDetails from './components/home_loan/loan_Details'
 import LoanPreview from './components/loan_data/loan_preview'
 import ApplicantPersonalDetails from './components/personal_loan/applicant_Personal_details'
 import FirmDetails from './components/business_loan/firm_details'
+import BusinessLoan from './components/business_loan/business_loan'
 import PersonaLoan from './components/personal_loan/personal_loan'
 import ProgressBar from './components/progress_bar'
 import ScrollTop from './context/loan_context'
@@ -39,6 +40,7 @@ function App() {
         <Route path='/loan_preview' element={<LoanPreview/>}/>
         <Route path='/applicant_personal_details' element={<ApplicantPersonalDetails/>} />
         <Route path='/firm_details' element={<FirmDetails/>} />
+        <Route path='/business_loan' element={<BusinessLoan/>} />
         <Route path='/personal_loan' element={<PersonaLoan/>} />
       </Routes>
     </>
